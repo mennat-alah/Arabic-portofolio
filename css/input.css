@@ -1,6 +1,55 @@
+@import url("https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&family=Cairo:wght@200..1000&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap");
+
 @import "tailwindcss";
 @import "flowbite/src/themes/default";
 
 @plugin "flowbite/plugin";
 @source "../node_modules/flowbite";
 
+@theme {
+  /* Theme colors */
+  --color-primary: #6366f1;
+  --color-secondary: #8b5cf6;
+  --color-accent: #a855f7;
+
+  /* Font families */
+  --font-alexandria: "Alexandria", sans-serif;
+  --font-cairo: "Cairo", sans-serif;
+  --font-tajawal: "Tajawal", sans-serif;
+
+  /* Background colors */
+  --color-white-background: #ffffff; /* section backgrounds in light mode */
+  --color-very-light-slate: #f8fafc; /* cards and alternate sections*/
+  --color-light-slate: #f1f5f9; /* subtle backgrounds and UI elements */
+
+  /* Dark theme */
+  --color-background: #0f172a; /* Main page background for dark mood */
+  --color-surface: #1e293b; /* Cards, navbar, and panels */
+  --color-surface-hover: #334155; /* Card hover backgrounds*/
+  --color-foreground: #f8fafc; /* Main headings and body text */
+  --color-muted: #94a3b8; /* Descriptions and secondary text */
+  --color-border: #334155;
+
+  --animate-text-color: text-color 2s ease-in-out infinite alternate;
+
+  @keyframes text-color {
+    0% {
+      color: var(--color-primary);
+    }
+    100% {
+      color: var(--color-secondary);
+    }
+  }
+}
+
+@utility container {
+  margin-inline: auto;
+}
+
+@utility glow-up-circle {
+  @apply absolute top-0 left-[25%] w-25 h-25 rounded-[50%] bg-secondary blur-[100px];
+}
+
+@utility glow-bottom-circle {
+  @apply absolute bottom-0 right-[25%] w-25 h-25 rounded-[50%] bg-secondary blur-[100px];
+}
