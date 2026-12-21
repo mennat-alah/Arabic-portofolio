@@ -31,6 +31,8 @@
   --color-border: #334155;
 
   --animate-text-color: text-color 2s ease-in-out infinite alternate;
+  --animate-glow: glow 2s ease-in-out infinite;
+  --animate-fade-in: fade-in 1s ease-in-out infinite alternate;
 
   @keyframes text-color {
     0% {
@@ -40,6 +42,23 @@
       color: var(--color-secondary);
     }
   }
+
+  @keyframes glow {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.3;
+    }
+    50% {
+      transform: scale(1.1);
+      opacity: 0.4;
+    }
+  }
+
+  @keyframes fade-in {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
 }
 
 @utility container {
@@ -47,9 +66,12 @@
 }
 
 @utility glow-up-circle {
-  @apply absolute top-0 left-[25%] w-25 h-25 rounded-[50%] bg-secondary blur-[100px];
+  @apply absolute top-0 left-[25%] w-25 h-25 rounded-[50%] bg-secondary blur-[100px] -z-10;
 }
 
 @utility glow-bottom-circle {
-  @apply absolute bottom-0 right-[25%] w-25 h-25 rounded-[50%] bg-secondary blur-[100px];
+  @apply absolute bottom-0 right-[25%] w-25 h-25 rounded-[50%] bg-secondary blur-[100px] -z-10;
+}
+@utility skey-line {
+  @apply bg-gray-50 absolute top-0 w-1/8 h-full left-1/2 -translate-x-1/2 -skew-[45deg] blur-[700px] opacity-20 -z-20;
 }
