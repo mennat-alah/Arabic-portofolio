@@ -80,5 +80,5 @@
   @apply bg-gray-50 absolute top-0 w-1/8 h-full left-1/2 -translate-x-1/2 -skew-[45deg] blur-[700px] opacity-20 -z-20;
 }
 @utility bottom-ending {
-  @apply bg-linear-to-t from-black to-transparent absolute bottom-0 w-screen h-125 inset-x-0 opacity-20 -z-9;
+  @apply bg-linear-to-t from-black to-transparent absolute bottom-0 h-125 inset-x-0 opacity-20 -z-9;
 }
