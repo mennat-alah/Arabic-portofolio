@@ -20,13 +20,13 @@
 
     <!-- ------------------------------------------------- -->
     <!-- header -->
-    <header id="hero-section" class="relative p-20">
+    <header id="hero-section" class="relative px-4 py-20 lg:p-20">
         <div class="glow-up-circle"></div>
         <div class="glow-bottom-circle"></div>
         <div class="skey-line"></div>
         <div class="bottom-ending "></div>
 
-        <div class="container p-6">
+        <div class="container py-6">
 
             <div class="grid lg:grid-cols-2 grid-cols-1 gap-5">
                 <div class="">
@@ -103,22 +103,23 @@
             </div>
 
             <!-- bottons -->
-            <div class="lg:grid lg:grid-cols-12 flex flex-wrap justify-center xl:gap-2 lg:gap-3 gap-2 mt-10">
-                <div class="xl:col-span-2 xl:col-start-3 lg:col-span-4 lg:col-start-3">
+            <div class="lg:grid lg:grid-cols-12 mt-10 w-full">
+                <div class="lg:col-span-10 lg:col-start-2 flex flex-wrap lg:justify-start justify-center gap-3">
+                    <!-- your two buttons stay the same -->
                     <button type="button"
-                        class="group text-white bg-gradient-to-l from-primary via-secondary to-accent hover:bg-none hover:bg-accent font-medium rounded-base text-lg px-6 py-4 text-center leading-5 ">
-                        استكشف أعمالي <i
-                            class="ms-2 fa-solid fa-arrow-left group-hover:translate-x-[-4px] transition"></i></button>
+                        class="group inline-flex items-center gap-2 whitespace-nowrap text-white bg-gradient-to-l from-primary via-secondary to-accent hover:bg-none hover:bg-accent font-medium rounded-base text-lg px-6 py-4 leading-5">
+                        استكشف أعمالي
+                        <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition"></i>
+                    </button>
 
-                </div>
-
-                <div class="xl:col-span-2 lg:col-span-4 ">
                     <button type="button"
-                        class="group text-white bg-surface border border-border hover:text-primary hover:border-primary transition font-medium rounded-base text-lg px-6 py-4 text-center leading-5 ">
-                        تواصل معي <i
-                            class="fa-solid fa-paper-plane ms-2 group-hover:translate-y-[-4px] transition"></i></button>
+                        class="group inline-flex items-center gap-2 whitespace-nowrap text-white bg-surface border border-border hover:text-primary hover:border-primary transition font-medium rounded-base text-lg px-6 py-4 leading-5">
+                        تواصل معي
+                        <i class="fa-solid fa-paper-plane group-hover:-translate-y-1 transition"></i>
+                    </button>
                 </div>
             </div>
+
 
             <div class="lg:grid lg:grid-cols-15 flex flex-wrap justify-center gap-3 mt-10">
 
@@ -165,10 +166,10 @@
             </div>
         </div>
     </header>
+    <!-- </header> -->
     <!-- ------------------------------------------------- -->
-
     <!-- about -->
-    <section id="about" class="relative p-20">
+    <section id="about" class="relative px-4 py-20 lg:p-20">
         <div class="glow-up-circle"></div>
         <div class="glow-bottom-circle"></div>
         <div class="skey-line"></div>
@@ -249,7 +250,7 @@
                         </div>
 
                         <div dir="ltr" class="mt-4 p-5 text-lg font-medium">
-                            <p class="text-muted">// من أنا باختصار</p>
+                            <p class="text-slate-400 text-md font-light">// من أنا باختصار</p>
 
                             <div class="flex">
                                 <p class="text-purple-400 me-1.5">const</p>
@@ -291,20 +292,198 @@
                                         class="text-blue-400 ">true</span> <code class=" text-white">,</code></li>
                             </ul>
                             <p class="text-purple-400 me-1.5 my-5">export default <span
-                                    class="text-blue-400">ahmed</span><span class="text-white">;</span></p>
+                                    class="text-blue-400">ahmed</span><span class="text-white"> ;</span></p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 mt-5">
+                        <div
+                            class="bg-surface border border-border hover:border-primary transition text-white font-medium rounded-2xl text-md p-5 text-center ">
+                            <p class="text-3xl font-bold text-primary">50+</p>
+                            <p class="text-sm text-muted">مشروع</p>
+                        </div>
+
+                        <div
+                            class="bg-surface border border-border hover:border-secondary transition text-white font-medium rounded-2xl text-md p-5 text-center ">
+                            <p class="text-3xl font-bold text-secondary">8+</p>
+                            <p class="text-sm text-muted">سنوات</p>
+                        </div>
+
+                        <div
+                            class="bg-surface border border-border hover:border-accent transition text-white font-medium rounded-2xl text-md p-5 text-center ">
+                            <p class="text-3xl font-bold text-accent">35+</p>
+                            <p class="text-sm text-muted">عميل</p>
+                        </div>
+
+                    </div>
+
+                    <div class="flex lg:justify-between justify-center gap-4 mt-5">
+
+                        <div
+                            class="bg-surface border border-border transition text-white hover:bg-primary transition-all rounded-2xl text-xl p-3 aspect-square flex justify-center items-center lg:ms-auto">
+                            <i class="fa-brands fa-github"></i>
+                        </div>
 
 
+                        <div
+                            class="bg-surface border border-border transition text-white hover:bg-[#0A66C2] transition-all rounded-2xl text-xl p-3 aspect-square flex justify-center items-center">
+                            <i class="fa-brands fa-linkedin"></i>
+                        </div>
+
+
+                        <div
+                            class="bg-surface border border-border transition text-white hover:bg-[black] transition-all rounded-2xl text-xl p-3 aspect-square flex justify-center items-center">
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </div>
+
+                        <div
+                            class="bg-surface border border-border transition text-white hover:bg-[#EA4C89] transition-all rounded-2xl text-xl p-3 aspect-square flex justify-center items-center">
+                            <i class="fa-brands fa-dribbble"></i>
                         </div>
                     </div>
                 </div>
-
             </div>
-
-
         </div>
     </section>
+    <!-- </about> -->
     <!-- ------------------------------------------------- -->
+    <!-- what we do -->
+    <section id="whatWeDo" class="relative px-4 py-20 lg:p-20">
 
+        <div class="glow-up-circle"></div>
+        <div class="glow-bottom-circle"></div>
+        <div class="skey-line"></div>
+        <div class="bottom-ending"></div>
+
+        <div class="text-center relative">
+            <p class="text-secondary text-2xl">ما أتقنه</p>
+            <h2 class="text-white text-6xl font-extrabold">المهارات و <span
+                    class="bg-linear-to-l from-accent to-secondary bg-clip-text text-transparent inline-block">
+                    التقنيات
+                </span></h2>
+            <div
+                class="absolute w-30 h-2 -bottom-5 left-1/2 -translate-x-1/2 rounded-full  bg-linear-to-l from-accent  to-secondary">
+            </div>
+        </div>
+
+        <div class="container mt-20">
+            <div class="grid grid-cols-6 gap-4">
+                <div class="xl:col-span-2 md:col-span-3 col-span-6">
+                    <div
+                        class="bg-background border border-border hover:border-primary hover:scale-[1.05] transition-all text-white font-medium rounded-2xl text-md p-8 text-center ">
+                        <div class="flex justify-between items-center">
+                            <p class="font-extrabold text-2xl">React.js</p>
+                            <i class="fa-brands fa-react text-2xl fa-2x text-primary"></i>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-4 my-4">
+                            <div class="bg-linear-to-l from-secondary to-primary h-full rounded-full"
+                                style="width: 95%"></div>
+                        </div>
+                        <p class="text-lg text-slate-400 font-medium leading-relaxed text-start"> خبرة متقدمة في
+                            بناء
+                            تطبيقات
+                            React معقدة
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="xl:col-span-2 md:col-span-3 col-span-6">
+                    <div
+                        class="bg-background border border-border hover:border-secondary hover:scale-[1.05] transition-all text-white font-medium rounded-2xl text-md p-8 text-center ">
+                        <div class="flex justify-between items-center">
+                            <p class="font-extrabold text-2xl">Next.js</p>
+                            <i class="fa-solid fa-n text-2xl fa-2x text-secondary"></i>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-4 my-4">
+                            <div class="bg-linear-to-l from-accent to-secondary h-full rounded-full" style="width: 90%">
+                            </div>
+                        </div>
+                        <p class="text-lg text-slate-400 font-medium leading-relaxed text-start"> تطوير تطبيقات SSR وSSG
+                            متقدمة
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="xl:col-span-2 md:col-span-3 col-span-6">
+                    <div
+                        class="bg-background border border-border hover:border-accent hover:scale-[1.05] transition-all text-white font-medium rounded-2xl text-md p-8 text-center ">
+                        <div class="flex justify-between items-center">
+                            <p class="font-extrabold text-2xl">TypeScript</p>
+                            <i class="fa-solid fa-code text-2xl fa-2x text-accent"></i>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-4 my-4">
+                            <div class="bg-linear-to-l from-primary to-accent h-full rounded-full" style="width: 88%">
+                            </div>
+                        </div>
+                        <p class="text-lg text-slate-400 font-medium leading-relaxed text-start"> كتابة كود آمن ومنظم
+                            بشكل
+                            احترافي
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="xl:col-span-2 md:col-span-3 col-span-6">
+                    <div
+                        class="bg-background border border-border hover:border-primary hover:scale-[1.05] transition-all text-white font-medium rounded-2xl text-md p-8 text-center ">
+                        <div class="flex justify-between items-center">
+                            <p class="font-extrabold text-2xl">Tailwind CSS</p>
+                            <i class="fa-solid fa-wind text-2xl fa-2x text-primary"></i>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-4 my-4">
+                            <div class="bg-linear-to-l from-secondary to-primary h-full rounded-full"
+                                style="width: 97%">
+                            </div>
+                        </div>
+                        <p class="text-lg text-slate-400 font-medium leading-relaxed text-start"> تصميم واجهات حديثة
+                            بسرعة عالية
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="xl:col-span-2 md:col-span-3 col-span-6">
+                    <div
+                        class="bg-background border border-border hover:border-secondary hover:scale-[1.05] transition-all text-white font-medium rounded-2xl text-md p-8 text-center ">
+                        <div class="flex justify-between items-center">
+                            <p class="font-extrabold text-2xl">Node.js</p>
+                            <i class="fa-brands fa-node-js text-2xl fa-2x text-secondary"></i>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-4 my-4">
+                            <div class="bg-linear-to-l from-accent to-secondary h-full rounded-full" style="width: 85%">
+                            </div>
+                        </div>
+                        <p class="text-lg text-slate-400 font-medium leading-relaxed text-start"> بناء APIs وخدمات
+                            الخلفية
+                        </p>
+                    </div>
+                </div>
+
+                <div class="xl:col-span-2 md:col-span-3 col-span-6">
+                    <div
+                        class="bg-background border border-border hover:border-accent hover:scale-[1.05] transition-all text-white font-medium rounded-2xl text-md p-8 text-center ">
+                        <div class="flex justify-between items-center">
+                            <p class="font-extrabold text-2xl">Figma</p>
+                            <i class="fa-brands fa-figma text-2xl fa-2x text-accent"></i>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-4 my-4">
+                            <div class="bg-linear-to-l from-primary to-accent h-full rounded-full" style="width: 92%">
+                            </div>
+                        </div>
+                        <p class="text-lg text-slate-400 font-medium leading-relaxed text-start"> تصميم واجهات احترافية
+                            ونماذج تفاعلية
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </section>
+    <!-- </what we do> -->
+    <!-- ------------------------------------------------- -->
 
     <script src="js/flowbite.min.js"></script>
     <script src="js/index.js"></script>
@@ -317,7 +496,6 @@
 
 <!-- 
 1- navbar
-3- about
 4- what i do 
 5- projects
 6- experinces
