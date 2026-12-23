@@ -1,5 +1,4 @@
 @import url("https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&family=Cairo:wght@200..1000&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap");
-
 @import "tailwindcss";
 @import "flowbite/src/themes/default";
 
@@ -94,8 +93,9 @@
   @apply absolute bottom-0 right-[25%] w-25 h-25 rounded-[50%] bg-secondary blur-[100px] -z-10;
 }
 @utility skey-line {
-  @apply bg-gray-50 absolute top-0 w-1/8 h-full left-1/2 -translate-x-1/2 -skew-[45deg] blur-[700px] opacity-20 -z-20;
+  @apply bg-gray-50 absolute top-0 w-1/8 h-full left-1/2 -translate-x-1/2 -skew-[45deg] blur-[250px] opacity-10 -z-20;
 }
 @utility bottom-ending {
   @apply bg-linear-to-t from-black to-transparent absolute bottom-0 h-125 inset-x-0 opacity-20 -z-9;
 }
+
