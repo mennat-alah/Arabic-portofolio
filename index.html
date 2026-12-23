@@ -475,25 +475,29 @@
 
         <div class="container mt-20">
             <div class="grid md:grid-cols-4 grid-cols-2 gap-4">
-                <div class="bg-background border border-border py-3 px-5 rounded-3xl text-center aspect-3/2 flex justify-center items-center">
+                <div
+                    class="bg-background border border-border py-3 px-5 rounded-3xl text-center aspect-3/2 flex justify-center items-center">
                     <div>
                         <i class="fa-brands fa-html5 text-orange-500 fa-3x"></i>
                         <p class="text-muted text-base font-bold pt-2">HTML5</p>
                     </div>
                 </div>
-                <div class="bg-background border border-border py-3 px-5 rounded-3xl text-center aspect-3/2 flex justify-center items-center">
+                <div
+                    class="bg-background border border-border py-3 px-5 rounded-3xl text-center aspect-3/2 flex justify-center items-center">
                     <div>
                         <i class="fa-brands fa-css3-alt text-blue-500 fa-3x"></i>
                         <p class="text-muted text-base font-bold pt-2">CSS3</p>
                     </div>
                 </div>
-                <div class="bg-background border border-border py-3 px-5 rounded-3xl text-center aspect-3/2 flex justify-center items-center">
+                <div
+                    class="bg-background border border-border py-3 px-5 rounded-3xl text-center aspect-3/2 flex justify-center items-center">
                     <div>
                         <i class="fa-brands fa-js text-yellow-500 fa-3x"></i>
                         <p class="text-muted text-base font-bold pt-2">JavaScript</p>
                     </div>
                 </div>
-                <div class="bg-background border border-border py-3 px-5 rounded-3xl text-center aspect-3/2 flex justify-center items-center">
+                <div
+                    class="bg-background border border-border py-3 px-5 rounded-3xl text-center aspect-3/2 flex justify-center items-center">
                     <div>
                         <i class="fa-brands fa-square-git text-red-500 fa-3x"></i>
                         <p class="text-muted text-base font-bold pt-2">Git</p>
@@ -506,7 +510,7 @@
     <!-- </what I do> -->
     <!-- ------------------------------------------------- -->
     <!-- projects -->
-    <section id="projects" class="relative lg:px-4 py-20 lg:p-20 overflow-hidden">
+    <section id="projects" class="relative py-20 lg:px-4 overflow-hidden">
         <div class="glow-up-circle"></div>
         <div class="glow-bottom-circle"></div>
         <div class="skey-line"></div>
@@ -548,7 +552,7 @@
 
         <div class="flex justify-center mt-10">
             <button type="button"
-                class=" inline-flex items-center gap-2 whitespace-nowrap text-white bg-gradient-to-l from-secondary to-primary hover:translate-y-[-10px] transition-all font-bold rounded-base text-lg px-10 py-6 leading-5">
+                class=" inline-flex items-center gap-2 whitespace-nowrap text-white bg-gradient-to-l from-secondary to-primary hover:translate-y-[-10px] transition-all font-bold rounded-base text-lg px-20 py-6 leading-5">
                 <i class="fa-solid fa-rocket"></i>
                 لنبدأ مشروعك القادم
             </button>
@@ -557,13 +561,13 @@
     <!-- </projects> -->
     <!-- ------------------------------------------------- -->
     <!-- experience -->
-    <section id="experience" class="relative lg:px-4 py-20 lg:p-20 overflow-hidden">
+    <section id="experience" class="relative py-20 lg:px-4 overflow-hidden">
         <div class="glow-up-circle"></div>
         <div class="glow-bottom-circle"></div>
         <div class="skey-line"></div>
         <div class="bottom-ending"></div>
 
-        <div class="text-center relative">
+        <div class="text-center relative mb-20">
             <p class="text-secondary text-2xl">مسيرتي المهنية</p>
             <h2 class="text-white text-6xl font-extrabold">الخبرة <span
                     class="bg-linear-to-l from-accent to-secondary bg-clip-text text-transparent inline-block leading-normal pb-3">
@@ -574,24 +578,488 @@
             </div>
         </div>
 
-        <div class="container mt-20 relative">
-
+        <div class="container relative">
+            <!-- stepper line in the half -->
             <div
-                class="stepper-line bg-linear-to-b from-primary via-secondary to-accent h-screen top-0 w-2 absolute left-1/2 -translate-1/2">
+                class="stepper-line bg-linear-to-b from-primary via-secondary to-accent h-full top-0 w-1 absolute left-1/2 -translate-x-1/2 md:block hidden">
             </div>
 
+            <!-- experience cards -->
 
+            <div class="relative flex items-center mb-10">
 
+                <div class="group md:w-1/2 w-full md:pl-8 h-auto">
+                    <div
+                        class="dark:bg-slate-800/50 border border-border max-md:border-t-10 max-md:border-t-primary py-9 px-12 rounded-3xl text-center relative group-hover:border-primary transition duration-300">
+                        <div class="flex justify-between items-center">
+                            <p class="px-4 py-2 bg-primary/20 text-primary rounded-full text-sm font-medium">2022 - الآن
+                            </p>
+                            <div class="flex gap-2">
+                                <i class="fa-solid fa-briefcase text-primary fa-2x"></i>
+                            </div>
+                        </div>
 
+                        <h4 class="my-3 text-2xl font-semibold text-white text-start">مطور واجهات أمامية أول</h4>
+                        <h5 class="mb-3 text-xl font-medium text-primary text-start">شركة التقنية المتقدمة</h5>
+                        <h6 class="text-lg font-light text-muted text-start">قيادة فريق من 5 مطورين في بناء تطبيقات
+                            ويب معقدة باستخدام React و Next.js. تحسين أداء التطبيقات بنسبة 40% وتطوير نظام تصميم شامل.
+                        </h6>
+
+                        <div class="flex mt-3">
+                            <p class="bg-border text-white rounded-md text-xs py-1 px-2 me-2">React</p>
+                            <p class="bg-border text-white rounded-md text-xs py-1 px-2 me-2">Next.js</p>
+                            <p class="bg-border text-white rounded-md text-xs py-1 px-2 me-2">TypeScript</p>
+                            <p class="bg-border text-white rounded-md text-xs py-1 px-2 me-2">Team Lead</p>
+                        </div>
+
+                        <div
+                            class="absolute top-1/2 right-full -translate-y-1/2 w-0 h-0 border-y-[10px] border-y-transparent border-r-[15px] border-[#33415580] group-hover:border-r-primary transition duration-300 md:block hidden">
+                        </div>
+                    </div>
+
+                </div>
+                <div
+                    class="absolute top-1/2 left-1/2 -translate-1/2 w-6 h-6 rounded-[50%] bg-primary border-4 border-black md:block hidden">
+                </div>
+                <div class="w-1/2 pl-16 md:block hidden"></div>
+            </div>
+
+            <div class="relative flex items-center mb-10">
+
+                <div class="w-1/2 pl-16 md:block hidden"></div>
+                <div
+                    class="absolute top-1/2 left-1/2 -translate-1/2 w-6 h-6 rounded-[50%] bg-secondary border-4 border-black md:block hidden">
+                </div>
+                <div class="group md:w-1/2 md:pr-8 h-auto">
+                    <div
+                        class="dark:bg-slate-800/50 border border-border max-md:border-t-10 max-md:border-t-secondary py-9 px-12 rounded-3xl text-center relative group-hover:border-secondary transition duration-300">
+                        <div class="flex justify-between items-center">
+                            <div class="flex gap-2">
+                                <i class="fa-solid fa-laptop-code text-secondary fa-2x"></i>
+                            </div>
+                            <p class="px-4 py-2 bg-secondary/20 text-secondary rounded-full text-sm font-medium">2020 -
+                                2022
+                            </p>
+
+                        </div>
+
+                        <h4 class="my-3 text-2xl font-semibold text-white text-start">مطور Full Stack</h4>
+                        <h5 class="mb-3 text-xl font-medium text-secondary text-start">استوديو الإبداع الرقمي</h5>
+                        <h6 class="text-lg font-light text-muted text-start">تطوير أكثر من 25 موقع ويب وتطبيق للعملاء.
+                            العمل على مشاريع متنوعة من التجارة الإلكترونية إلى المنصات التعليمية باستخدام MERN Stack.
+                        </h6>
+
+                        <div class="flex mt-3">
+                            <p class="bg-border text-white rounded-md text-xs py-1 px-2 me-2 ms-auto">React</p>
+                            <p class="bg-border text-white rounded-md text-xs py-1 px-2 me-2">Node.js</p>
+                            <p class="bg-border text-white rounded-md text-xs py-1 px-2 me-2">Express</p>
+                            <p class="bg-border text-white rounded-md text-xs py-1 px-2 me-2">MongoDB</p>
+                        </div>
+
+                        <div
+                            class="absolute top-1/2 left-full -translate-y-1/2 w-0 h-0 border-y-[10px] border-y-transparent border-l-[15px] border-[#33415580] group-hover:border-l-secondary transition duration-300 md:block hidden">
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="relative flex items-center mb-10">
+
+                <div class="group md:w-1/2 w-full md:pl-8 h-auto">
+                    <div
+                        class="dark:bg-slate-800/50 border border-border max-md:border-t-10 max-md:border-t-accent py-9 px-12 rounded-3xl text-center relative group-hover:border-accent transition duration-300">
+                        <div class="flex justify-between items-center">
+                            <p class="px-4 py-2 bg-accent/20 text-accent rounded-full text-sm font-medium">2019 - 2020
+                            </p>
+                            <div class="flex gap-2">
+                                <i class="fa-solid fa-code text-accent fa-2x"></i>
+                            </div>
+                        </div>
+
+                        <h4 class="my-3 text-2xl font-semibold text-white text-start">مطور واجهات أمامية</h4>
+                        <h5 class="mb-3 text-xl font-medium text-accent text-start">وكالة التسويق الرقمي</h5>
+                        <h6 class="text-lg font-light text-muted text-start">تطوير واجهات مستخدم تفاعلية ومتجاوبة لحملات
+                            تسويقية متعددة. التعاون مع فريق التصميم لتحويل النماذج إلى تطبيقات عملية.
+                        </h6>
+
+                        <div class="flex mt-3">
+                            <p class="bg-border text-white rounded-md text-xs py-1 px-2 me-2">HTML/CSS</p>
+                            <p class="bg-border text-white rounded-md text-xs py-1 px-2 me-2">JavaScript</p>
+                            <p class="bg-border text-white rounded-md text-xs py-1 px-2 me-2">jQuery</p>
+                            <p class="bg-border text-white rounded-md text-xs py-1 px-2 me-2">Bootstrap</p>
+                        </div>
+
+                        <div
+                            class="absolute top-1/2 right-full -translate-y-1/2 w-0 h-0 border-y-[10px] border-y-transparent border-r-[15px] border-[#33415580] group-hover:border-r-accent transition duration-300 md:block hidden">
+                        </div>
+                    </div>
+
+                </div>
+                <div
+                    class="absolute top-1/2 left-1/2 -translate-1/2 w-6 h-6 rounded-[50%] bg-accent border-4 border-black md:block hidden">
+                </div>
+                <div class="w-1/2 pl-16 md:block hidden"></div>
+            </div>
+
+            <div class="relative flex items-center mb-10">
+
+                <div class="w-1/2 pl-16 md:block hidden"></div>
+                <div
+                    class="absolute top-1/2 left-1/2 -translate-1/2 w-6 h-6 rounded-[50%] bg-primary border-4 border-black md:block hidden">
+                </div>
+                <div class="group md:w-1/2 md:pr-8 h-auto">
+                    <div
+                        class="dark:bg-slate-800/50 border border-border max-md:border-t-10 max-md:border-t-primary py-9 px-12 rounded-3xl text-center relative group-hover:border-primary transition duration-300">
+                        <div class="flex justify-between items-center">
+                            <div class="flex gap-2">
+                                <i class="fa-solid fa-graduation-cap text-primary fa-2x"></i>
+                            </div>
+                            <p class="px-4 py-2 bg-primary/20 text-primary rounded-full text-sm font-medium">2018 - 2019
+                            </p>
+
+                        </div>
+
+                        <h4 class="my-3 text-2xl font-semibold text-white text-start">متدرب تطوير ويب</h4>
+                        <h5 class="mb-3 text-xl font-medium text-primary text-start">شركة البرمجيات الذكية</h5>
+                        <h6 class="text-lg font-light text-muted text-start">برنامج تدريبي مكثف لمدة عام في تطوير الويب.
+                            تعلم أساسيات البرمجة وأفضل الممارسات والعمل على مشاريع حقيقية تحت إشراف مطورين محترفين.
+                        </h6>
+
+                        <div class="flex mt-3">
+                            <p class="bg-border text-white rounded-md text-xs py-1 px-2 me-2 ms-auto">Responsive Design
+                            </p>
+                            <p class="bg-border text-white rounded-md text-xs py-1 px-2 me-2">APIs</p>
+                            <p class="bg-border text-white rounded-md text-xs py-1 px-2 me-2">Git</p>
+                        </div>
+
+                        <div
+                            class="absolute top-1/2 left-full -translate-y-1/2 w-0 h-0 border-y-[10px] border-y-transparent border-l-[15px] border-[#33415580] group-hover:border-l-primary transition duration-300 md:block hidden">
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <div class="container mt-20">
+            <div class="grid md:grid-cols-3 grid-cols-1 gap-4">
+                <div
+                    class="dark:bg-slate-800/50 border border-border py-8 px-8 rounded-3xl text-center flex items-center justify-center">
+                    <div>
+                        <div
+                            class="inline-flex size-14 items-center justify-center rounded-lg p-5 bg-linear-to-bl from-primary to-secondary text-white">
+                            <i class="fa-solid fa-award fa-2x object-cover"></i>
+                        </div>
+                        <h4 class="my-3 text-2xl font-semibold text-white">شهادات معتمدة</h4>
+                        <h5 class="mb-0.5 text-lg font-medium text-muted">AWS Certified Developer</h5>
+                        <h5 class="text-lg font-medium text-muted">Google UX Design Professional</h5>
+                    </div>
+                </div>
+                <div
+                    class="dark:bg-slate-800/50 border border-border py-8 px-8 rounded-3xl text-center flex items-center justify-center">
+                    <div>
+                        <div
+                            class="inline-flex size-14 items-center justify-center rounded-lg p-5 bg-linear-to-bl from-secondary to-accent text-white">
+                            <i class="fa-solid fa-users fa-2x object-cover"></i>
+                        </div>
+                        <h4 class="my-3 text-2xl font-semibold text-white">فرق العمل</h4>
+                        <h5 class="mb-0.5 text-lg font-medium text-muted">خبرة في العمل مع فرق متعددة</h5>
+                        <h5 class="text-lg font-medium text-muted">التخصصات والثقافات</h5>
+                    </div>
+                </div>
+                <div
+                    class="dark:bg-slate-800/50 border border-border py-8 px-8 rounded-3xl text-center flex items-center justify-center">
+                    <div>
+                        <div
+                            class="inline-flex size-14 items-center justify-center rounded-lg p-5 bg-linear-to-bl from-accent to-primary text-white">
+                            <i class="fa-solid fa-lightbulb fa-2x object-cover"></i>
+                        </div>
+                        <h4 class="my-3 text-2xl font-semibold text-white">الابتكار</h4>
+                        <h5 class="mb-0.5 text-lg font-medium text-muted">دائماً أبحث عن طرق جديدة</h5>
+                        <h5 class="text-lg font-medium text-muted">لحل المشاكل التقنية</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- </experience> -->
+    <!-- ------------------------------------------------- -->
+    <!-- testimonial -->
+    <section id="testimonial" class="relative py-20 lg:px-4 overflow-hidden">
+
+        <div class="glow-up-circle"></div>
+        <div class="glow-bottom-circle"></div>
+        <div class="skey-line"></div>
+        <div class="bottom-ending"></div>
+
+        <div class="text-center relative mb-20">
+            <p class="text-accent text-2xl">آراء العملاء</p>
+            <h2 class="text-white text-6xl font-extrabold">ماذا يقول <span
+                    class="bg-linear-to-l from-primary via-secondary to-accent bg-clip-text text-transparent inline-block leading-normal pb-3">
+                    العملاء
+                </span></h2>
+            <div
+                class="absolute w-30 h-2 -bottom-5 left-1/2 -translate-x-1/2 rounded-full  bg-linear-to-l from-primary via-secondary to-accent">
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Carousel: wraps the buttons, body and dots -->
+            <div id="hs-carousel" class="relative"
+                data-hs-carousel='{"isRTL": true, "loadingClasses": "opacity-0", "dotsItemClasses": "hs-carousel-active:bg-primary hs-carousel-active:border-primary size-3 border border-border rounded-full cursor-pointer", "isAutoPlay": true, "isInfiniteLoop": true, "slidesQty": {"xs": 1, "md": 2, "lg": 3}}'>
+
+                <div class="flex items-center gap-3">
+
+                    <button type="button" aria-label="السابق"
+                        class="hs-carousel-prev shrink-0 inline-flex justify-center items-center size-10 rounded-full border border-border bg-surface text-white hover:border-primary cursor-pointer">
+                        <svg class="size-5 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m15 18-6-6 6-6" />
+                        </svg>
+                    </button>
+
+                    <div class="hs-carousel relative flex-1 min-w-0 min-h-96 overflow-hidden">
+                        <div
+                            class="hs-carousel-body flex flex-nowrap absolute top-0 bottom-0 inset-s-0 transition-transform duration-700 opacity-0">
+
+                            <div class="hs-carousel-slide px-2">
+                                <div
+                                    class="h-full bg-slate-800/50 border border-border hover:border-accent transition p-10 rounded-3xl">
+                                    <div class="flex items-center gap-4">
+                                        <img class="size-16 shrink-0 rounded-full border-4 border-accent"
+                                            src="assets/imgs/avatar-1-BQH9KX0X.webp" alt="أحمد السعيد">
+                                        <div>
+                                            <h4 class="mb-1 text-2xl font-semibold text-white text-start">أحمد السعيد
+                                            </h4>
+                                            <h5 class="text-base font-medium text-muted text-start">مدير شركة التقنية
+                                                الحديثة</h5>
+                                        </div>
+                                    </div>
+                                    <div class="flex my-7">
+                                        <i class="fa-solid fa-star text-yellow-500"></i>
+                                        <i class="fa-solid fa-star text-yellow-500"></i>
+                                        <i class="fa-solid fa-star text-yellow-500"></i>
+                                        <i class="fa-solid fa-star text-yellow-500"></i>
+                                        <i class="fa-solid fa-star text-yellow-500"></i>
+                                    </div>
+                                    <p class="text-lg font-light text-start">"شغل أحمد معانا كان حاجة تانية خالص. قدم
+                                        حلول مبتكرة لكل المشاكل اللي واجهتنا. الموقع اللي عمله عدى كل توقعاتنا في
+                                        التصميم والأداء."</p>
+                                </div>
+                            </div>
+
+                            <div class="hs-carousel-slide px-2">
+                                <div
+                                    class="h-full bg-slate-800/50 border border-border hover:border-primary transition p-10 rounded-3xl">
+                                    <div class="flex items-center gap-4">
+                                        <img class="size-16 shrink-0 rounded-full border-4 border-primary"
+                                            src="assets/imgs/avatar-2-CyFiVXIH.webp" alt="سيف أسامة">
+                                        <div>
+                                            <h4 class="mb-1 text-2xl font-semibold text-white text-start">سيف أسامة</h4>
+                                            <h5 class="text-base font-medium text-muted text-start">ميديا باير</h5>
+                                        </div>
+                                    </div>
+                                    <div class="flex my-7">
+                                        <i class="fa-solid fa-star text-yellow-500"></i>
+                                        <i class="fa-solid fa-star text-yellow-500"></i>
+                                        <i class="fa-solid fa-star text-yellow-500"></i>
+                                        <i class="fa-solid fa-star text-yellow-500"></i>
+                                        <i class="fa-solid fa-star text-yellow-500"></i>
+                                    </div>
+                                    <p class="text-lg font-light text-start">"المتجر بتاعنا بقى محترف ومريح جداً في
+                                        الاستخدام. مبيعاتنا زادت 60% في أول شهر. شكراً يا أحمد على المجهود الجبار!"</p>
+                                </div>
+                            </div>
+
+                            <div class="hs-carousel-slide px-2">
+                                <div
+                                    class="h-full bg-slate-800/50 border border-border hover:border-secondary transition p-10 rounded-3xl">
+                                    <div class="flex items-center gap-4">
+                                        <img class="size-16 shrink-0 rounded-full border-4 border-secondary"
+                                            src="assets/imgs/avatar-3-CmoFRkys.webp" alt="خالد صلاح">
+                                        <div>
+                                            <h4 class="mb-1 text-2xl font-semibold text-white text-start">خالد صلاح</h4>
+                                            <h5 class="text-base font-medium text-muted text-start">مدير تطوير الأعمال
+                                            </h5>
+                                        </div>
+                                    </div>
+                                    <div class="flex my-7">
+                                        <i class="fa-solid fa-star text-yellow-500"></i>
+                                        <i class="fa-solid fa-star text-yellow-500"></i>
+                                        <i class="fa-solid fa-star text-yellow-500"></i>
+                                        <i class="fa-solid fa-star text-yellow-500"></i>
+                                        <i class="fa-solid fa-star text-yellow-500"></i>
+                                    </div>
+                                    <p class="text-lg font-light text-start">"شغل محترفين بجد ومواعيد مظبوطة. التطبيق
+                                        اللي عمله لنا شغال زي الفل على كل الأجهزة. بننصح بيه جداً لأي مشروع."</p>
+                                </div>
+                            </div>
+
+                            <div class="hs-carousel-slide px-2">
+                                <div
+                                    class="h-full bg-slate-800/50 border border-border hover:border-accent transition p-10 rounded-3xl">
+                                    <div class="flex items-center gap-4">
+                                        <img class="size-16 shrink-0 rounded-full border-4 border-accent"
+                                            src="assets/imgs/avatar-4-CI2X8fvY.webp" alt="أحمد الرفاعي">
+                                        <div>
+                                            <h4 class="mb-1 text-2xl font-semibold text-white text-start">أحمد الرفاعي
+                                            </h4>
+                                            <h5 class="text-base font-medium text-muted text-start">جرافيك ديزاينر</h5>
+                                        </div>
+                                    </div>
+                                    <div class="flex my-7">
+                                        <i class="fa-solid fa-star text-yellow-500"></i>
+                                        <i class="fa-solid fa-star text-yellow-500"></i>
+                                        <i class="fa-solid fa-star text-yellow-500"></i>
+                                        <i class="fa-solid fa-star text-yellow-500"></i>
+                                        <i class="fa-solid fa-star text-yellow-500"></i>
+                                    </div>
+                                    <p class="text-lg font-light text-start">"تجربة ممتازة من الأول للآخر. أحمد سمع
+                                        طلباتنا كويس وقدم أفكار برة الصندوق. الموقع الجديد عجب العملاء جداً."</p>
+                                </div>
+                            </div>
+
+                            <div class="hs-carousel-slide px-2">
+                                <div
+                                    class="h-full bg-slate-800/50 border border-border hover:border-primary transition p-10 rounded-3xl">
+                                    <div class="flex items-center gap-4">
+                                        <img class="size-16 shrink-0 rounded-full border-4 border-primary"
+                                            src="assets/imgs/avatar-5-BF_5vAuR.webp" alt="عمر عادل">
+                                        <div>
+                                            <h4 class="mb-1 text-2xl font-semibold text-white text-start">عمر عادل</h4>
+                                            <h5 class="text-base font-medium text-muted text-start">مؤسس شركة ناشئة</h5>
+                                        </div>
+                                    </div>
+                                    <div class="flex my-7">
+                                        <i class="fa-solid fa-star text-yellow-500"></i>
+                                        <i class="fa-solid fa-star text-yellow-500"></i>
+                                        <i class="fa-solid fa-star text-yellow-500"></i>
+                                        <i class="fa-solid fa-star text-yellow-500"></i>
+                                        <i class="fa-solid fa-star text-yellow-500"></i>
+                                    </div>
+                                    <p class="text-lg font-light text-start">"أحمد ساعدنا نحول الفكرة لواقع. الـ MVP
+                                        اللي عمله كان ممتاز عشان نجذب مستثمرين. شطارة تقنية وإبداع ملوش حل."</p>
+                                </div>
+                            </div>
+
+                            <div class="hs-carousel-slide px-2">
+                                <div
+                                    class="h-full bg-slate-800/50 border border-border hover:border-secondary transition p-10 rounded-3xl">
+                                    <div class="flex items-center gap-4">
+                                        <img class="size-16 shrink-0 rounded-full border-4 border-secondary"
+                                            src="assets/imgs/avatar-6-IIG--UcM.webp" alt="كريم ياسر">
+                                        <div>
+                                            <h4 class="mb-1 text-2xl font-semibold text-white text-start">كريم ياسر</h4>
+                                            <h5 class="text-base font-medium text-muted text-start">دكتور صيدلي</h5>
+                                        </div>
+                                    </div>
+                                    <div class="flex my-7">
+                                        <i class="fa-solid fa-star text-yellow-500"></i>
+                                        <i class="fa-solid fa-star text-yellow-500"></i>
+                                        <i class="fa-solid fa-star text-yellow-500"></i>
+                                        <i class="fa-solid fa-star text-yellow-500"></i>
+                                        <i class="fa-solid fa-star text-yellow-500"></i>
+                                    </div>
+                                    <p class="text-lg font-light text-start">"الشغل مع أحمد كان مريح ومنظم جداً. دايماً
+                                        بيبعت تحديثات وبيرد بسرعة على أي تعديل. النتيجة النهائية أحسن من اللي كنا
+                                        متخيلينه."</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <button type="button" aria-label="التالي"
+                        class="hs-carousel-next shrink-0 inline-flex justify-center items-center size-10 rounded-full border border-border bg-surface text-white hover:border-primary cursor-pointer">
+                        <svg class="size-5 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m9 18 6-6-6-6" />
+                        </svg>
+                    </button>
+
+                </div>
+
+                <div class="hs-carousel-pagination flex justify-center gap-x-2 mt-4"></div>
+            </div>
+            <!-- End Carousel -->
+        </div>
+
+        <div
+            class="container mt-20 bg-linear-to-l from-accent to-primary text-center flex justify-center items-center p-1 rounded-4xl">
+            <div class="bg-background size-full object-cover p-10 rounded-4xl">
+                <h3 class="my-3 text-4xl font-bold text-white">جاهز تبدأ مشروعك؟</h3>
+                <p class=" text-lg font-lg text-muted">يلا نشتغل سوا عشان نحول أفكارك لواقع مبهر</p>
+                <div class="flex justify-center mt-5">
+                    <button type="button"
+                        class="inline-flex items-center gap-2 whitespace-nowrap text-white bg-gradient-to-l from-accent via-secondary to-primary hover:shadow-lg hover:shadow-primary/50 font-bold rounded-base text-lg px-6 py-4 leading-5 me-5">
+                        تواصل معي الآن
+                    </button>
+
+                    <button type="button"
+                        class="inline-flex items-center gap-2 whitespace-nowrap text-white bg-background border border-white hover:text-background hover:border-white hover:bg-white transform-all font-bold rounded-base text-lg px-6 py-4 leading-5">
+                        شاهد المزيد من الأعمال
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </section>
+    <!-- </testimonial> -->
+    <!-- ------------------------------------------------- -->
+    <!-- achivments -->
+    <section id="achivments" class="dark:bg-black/10 py-20">
+        <div class="container">
+            <div class="grid md:grid-cols-4 grid-cols-2 gap-4">
+                <div class="text-center flex justify-center">
+                    <div>
+                        <div
+                            class="inline-flex size-14 items-center justify-center rounded-lg p-10 bg-linear-to-br from-primary to-secondary text-white mb-0">
+                            <i class="fa-solid fa-code-merge fa-2x object-cover"></i>
+                        </div>
+                        <h4 class="my-3 text-5xl font-extrabold text-primary">50+</h4>
+                        <h5 class="text-lg font-medium text-muted">مشروع مكتمل</h5>
+                    </div>
+                </div>
+                <div class="text-center flex justify-center">
+                    <div>
+                        <div
+                            class="inline-flex size-14 items-center justify-center rounded-lg p-10 bg-linear-to-br from-secondary to-accent text-white mb-0">
+                            <i class="fa-solid fa-users fa-2x object-cover"></i>
+                        </div>
+                        <h4 class="my-3 text-5xl font-extrabold text-accent">35+</h4>
+                        <h5 class="text-lg font-medium text-muted">عميل سعيد</h5>
+                    </div>
+                </div>
+                <div class="text-center flex justify-center">
+                    <div>
+                        <div
+                            class="inline-flex size-14 items-center justify-center rounded-lg p-10 bg-linear-to-br from-secondary to-primary text-white mb-0">
+                            <i class="fa-regular fa-clock fa-2x object-cover"></i>
+                        </div>
+                        <h4 class="my-3 text-5xl font-extrabold text-primary">8+</h4>
+                        <h5 class="text-lg font-medium text-muted">سنوات خبرة</h5>
+                    </div>
+                </div>
+                <div class="text-center flex justify-center">
+                    <div>
+                        <div
+                            class="inline-flex size-14 items-center justify-center rounded-lg p-10 bg-linear-to-br from-primary to-accent text-white mb-0">
+                            <i class="fa-solid fa-trophy fa-2x object-cover"></i>
+                        </div>
+                        <h4 class="my-3 text-5xl font-extrabold text-secondary">12+</h4>
+                        <h5 class="text-lg font-medium text-muted">جائزة وتقدير</h5>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- </experience> -->
-    <!-- ------------------------------------------------- -->
+    <!-- </achivments> -->
 
-
-
-
+    <script src="./node_modules/preline/dist/preline.js"></script>
     <script src="js/flowbite.min.js"></script>
     <script src="js/index.js" defer></script>
 </body>
@@ -603,13 +1071,11 @@
 
 <!-- 
 1- navbar
-6- experience
-7- testmonials
-8- achivments
-9- connection
-10- footer
-11- butnUp
-12- settings sidebar
-13- loading page
-14- page animations 
+2- connection
+3- footer
+4- butnUp
+5- settings sidebar
+6- loading page
+7- page animations 
+8- dark mode and light mode sittings
 -->

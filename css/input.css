@@ -2,8 +2,18 @@
 @import "tailwindcss";
 @import "flowbite/src/themes/default";
 
+/* Flowbite */
 @plugin "flowbite/plugin";
 @source "../node_modules/flowbite";
+
+/* Preline UI */
+@source "../node_modules/preline/dist/*.js";
+@import "../node_modules/preline/variants.css";
+
+/* Plugins */
+@plugin "@tailwindcss/forms";
+
+/* Preline Themes */
 
 @theme {
   /* Theme colors */
@@ -99,3 +109,7 @@
   @apply bg-linear-to-t from-black to-transparent absolute bottom-0 h-125 inset-x-0 opacity-20 -z-9;
 }
 
+.hs-carousel-pagination > .active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
