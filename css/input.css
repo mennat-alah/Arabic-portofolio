@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&family=Cairo:wght@200..1000&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap");
 @import "tailwindcss";
 @import "flowbite/src/themes/default";
-
+@import "../node_modules/preline/theme.css";
 /* Flowbite */
 @plugin "flowbite/plugin";
 @source "../node_modules/flowbite";
@@ -13,7 +13,8 @@
 /* Plugins */
 @plugin "@tailwindcss/forms";
 
-/* Preline Themes */
+/* Themes */
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   /* Theme colors */
@@ -26,18 +27,22 @@
   --font-cairo: "Cairo", sans-serif;
   --font-tajawal: "Tajawal", sans-serif;
 
-  /* Background colors */
-  --color-white-background: #ffffff; /* section backgrounds in light mode */
-  --color-very-light-slate: #f8fafc; /* cards and alternate sections*/
-  --color-light-slate: #f1f5f9; /* subtle backgrounds and UI elements */
+  /* Semantic colors: default light mode */
+  --color-text-toogle: #000;
+  --color-background: #ffffff;
+  --color-background-alt: #f8fafc;
+  --color-surface: #f8fafc;
+  --color-surface-hover: #f1f5f9;
+  --color-card: #fff;
 
-  /* Dark theme */
-  --color-background: #0f172a; /* Main page background for dark mood */
-  --color-surface: #1e293b; /* Cards, navbar, and panels */
-  --color-surface-hover: #334155; /* Card hover backgrounds*/
-  --color-foreground: #f8fafc; /* Main headings and body text */
-  --color-muted: #94a3b8; /* Descriptions and secondary text */
-  --color-border: #334155;
+  --color-foreground: #0f172a;
+  --color-muted: #45556c;
+
+  --color-border: #e2e8f0;
+  --color-border-hover: #cbd5e1;
+
+  --color-footer-bg: #020618;
+  --color-navbar-bg: #fffff2;
 
   --animate-text-color: text-color 2s ease-in-out infinite alternate;
   --animate-glow: glow 2s ease-in-out infinite;
@@ -72,6 +77,32 @@
       opacity: 1;
     }
   }
+}
+/* Explicitly use the light palette by default */
+:root {
+  color-scheme: light;
+}
+/* Dark mode overrides */
+.dark {
+  color-scheme: dark;
+
+  --color-text-toogle: #fff;
+
+  --color-background: #020617;
+  --color-background-alt: #1e293b;
+  /* --color-surface: #1e293b; */
+  --color-surface: #1d293d66;
+  --color-surface-hover: #334155;
+  --color-card: #1d293d4d;
+
+  --color-foreground: #f8fafc;
+  --color-muted: #cad5e2;
+
+  --color-border: #334155;
+  --color-border-hover: #475569;
+
+  --color-footer-bg: #020618;
+  --color-navbar-bg: #020618;
 }
 
 @utility container {
@@ -112,4 +143,42 @@
 .hs-carousel-pagination > .active {
   background-color: var(--color-primary);
   border-color: var(--color-primary);
+}
+
+/* Keep autofilled fields dark */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-foreground);
+  -webkit-box-shadow: 0 0 0 1000px var(--color-surface) inset;
+  caret-color: var(--color-foreground);
+}
+
+/* loading page settings */
+.loader {
+  --color-1: #6366f1;
+  --size: 1px;
+
+  color: var(--color-1);
+  font-family: Consolas, Menlo, Monaco, monospace;
+  font-weight: bold;
+  font-size: calc(78 * var(--size));
+  opacity: 0.8;
+}
+.loader:before {
+  content: "{";
+  display: inline-block;
+  animation: pulse 0.4s alternate infinite ease-in-out;
+}
+.loader:after {
+  content: "}";
+  display: inline-block;
+  animation: pulse 0.4s 0.3s alternate infinite ease-in-out;
+}
+
+@keyframes pulse {
+  to {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
 }

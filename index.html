@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="dark">
 
 <head>
     <meta charset="UTF-8">
@@ -14,10 +14,115 @@
     <link rel="stylesheet" href="css/all.min.css">
     <link rel="stylesheet" href="css/output.css">
 
+    <script>
+        const saved = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const startDark = saved ? saved === "dark" : prefersDark;
+        document.documentElement.classList.toggle("dark", startDark);
+    </script>
+
 </head>
 
-<body class="bg-background font-tajawal text-foreground overflow-x-hidden">
+<body class="bg-background font-tajawal text-foreground overflow-x-hidden relative">
 
+    <!-- navbar -->
+    <nav
+        class="fixed top-0 left-0 right-0 bg-navbar-bg backdrop-blur-md z-99 border-b border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none z-99 transition-all duration-200">
+        <div class="w-full max-w-[1600px] mx-auto px-4 md:px-10 py-1 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <div class="flex gap-5 items-center">
+                    <div
+                        class="inline-flex size-12 items-center justify-center rounded-lg p-5 bg-linear-to-br from-primary to-secondary text-toogle group-hover:scale-[1.1] transition">
+                        <i class="fa-solid fa-code fa-1x object-cover"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold">
+                        <span
+                            class="bg-linear-to-l from-secondary to-primary bg-clip-text text-transparent inline-block leading-heading-none">
+                            أحمد حسن
+                        </span>
+                    </h2>
+                </div>
+            </a>
+            <button data-collapse-toggle="navbar-multi-level-dropdown" type="button"
+                class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-body rounded-base md:hidden hover:bg-navbar-bg hover:text-heading focus:outline-none focus:ring-2 focus:ring-neutral-tertiary"
+                aria-controls="navbar-multi-level-dropdown" aria-expanded="false">
+                <span class="sr-only">Open main menu</span>
+                <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                    fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14" />
+                </svg>
+            </button>
+            <div class="hidden w-full md:block md:w-auto" id="navbar-multi-level-dropdown">
+                <ul
+                    class="flex flex-col font-medium gap-4 md:text-center p-4 md:p-0 mt-4 border rounded-base md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0">
+                    <li class="relative overflow-hidden">
+                        <a href="#hero-section"
+                            class="nav-link text-muted text-lg hover:text-primary transition-colors duration-300"
+                            aria-current="page">الرئيسية</a>
+                        <div
+                            class="nav-link-dec h-[2px] w-full bg-linear-to-l from-primary via-secondary to-accent absolute bottom-0 -right-[105%] transition-all duration-300">
+                        </div>
+                    </li>
+                    <li class="relative overflow-hidden">
+                        <a href="#about"
+                            class="nav-link text-muted text-lg hover:text-primary transition-colors duration-300"
+                            aria-current="page">عني</a>
+                        <div
+                            class="nav-link-dec h-[2px] w-full bg-linear-to-l from-primary via-secondary to-accent absolute bottom-0 -right-[105%] transition-all duration-300">
+                        </div>
+
+                    </li>
+                    <li class="relative overflow-hidden">
+                        <a href="#projects"
+                            class="nav-link text-muted text-lg hover:text-primary transition-colors duration-300">
+                            الاعمال</a>
+                        <div
+                            class="nav-link-dec h-[2px] w-full bg-linear-to-l from-primary via-secondary to-accent absolute bottom-0 -right-[105%] transition-all duration-300">
+                        </div>
+
+                    </li>
+                    <li class="relative overflow-hidden">
+                        <a href="#experience"
+                            class="nav-link text-muted text-lg hover:text-primary transition-colors duration-300">
+                            الخبرة</a>
+                        <div
+                            class="nav-link-dec h-[2px] w-full bg-linear-to-l from-primary via-secondary to-accent absolute bottom-0 -right-[105%] transition-all duration-300">
+                        </div>
+
+                    </li>
+                    <li class="relative overflow-hidden">
+                        <a href="#testimonial"
+                            class="nav-link text-muted text-lg hover:text-primary transition-colors duration-300">
+                            التوصيات</a>
+                        <div
+                            class="nav-link-dec h-[2px] w-full bg-linear-to-l from-primary via-secondary to-accent absolute bottom-0 -right-[105%] transition-all duration-300">
+                        </div>
+                    </li>
+                    <li class="relative overflow-hidden">
+                        <a href="#connection"
+                            class="nav-link text-muted text-lg hover:text-primary transition-colors duration-300">
+                            تواصل</a>
+                        <div
+                            class="nav-link-dec h-[2px] w-full bg-linear-to-l from-primary via-secondary to-accent absolute bottom-0 -right-[105%] transition-all duration-300">
+                        </div>
+                    </li>
+                    <li>
+                        <button id="theme-toggle" type="button" dir="ltr" role="switch" aria-checked="true"
+                            aria-label="الوضع الداكن"
+                            class="relative w-14 h-7 rounded-full cursor-pointer transition-colors duration-300 bg-slate-200 dark:bg-slate-700">
+
+                            <span
+                                class="absolute top-1 left-1 size-5 rounded-full flex items-center justify-center text-xs shadow-md transition-all duration-300 bg-white dark:bg-slate-800 dark:translate-x-7">
+                                <i class="fa-solid fa-sun text-amber-500 dark:hidden!"></i>
+                                <i class="fa-solid fa-moon text-primary hidden! dark:inline-block!"></i>
+                            </span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- </navbar> -->
     <!-- ------------------------------------------------- -->
     <!-- header -->
     <header id="hero-section" class="relative py-20 lg:p-20 overflow-hidden">
@@ -32,7 +137,7 @@
                 <div class="">
                     <div class="flex justify-center lg:justify-start lg:mt-0 mt-10">
                         <span
-                            class="inline-flex items-center gap-3 bg-gradient-to-l from-emerald-500/10 to-emerald-500/5 dark:from-emerald-500/20 dark:to-emerald-500/10 backdrop-blur-sm border border-emerald-500/30 rounded-full px-5 py-2.5 mb-8 text-emerald-600">
+                            class="inline-flex items-center gap-3 bg-gradient-to-l from-emerald-500/10 to-emerald-500/5 dark:from-emerald-500/20 dark:to-emerald-500/10 backdrop-blur-sm border border-emerald-500/30 rounded-full px-5 py-2.5 mb-8">
                             <span class="relative flex size-3">
                                 <span
                                     class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
@@ -41,7 +146,7 @@
                             متاح للشغل الحر
                         </span>
                     </div>
-                    <p class="text-slate-400 text-2xl lg:text-start text-center">
+                    <p class="text-muted text-2xl lg:text-start text-center">
                         مرحباً، أنا 👋
                     </p>
                     <h1 class="text-7xl font-extrabold mt-7 animate-text-color lg:text-start text-center">أحمد حسن</h1>
@@ -58,7 +163,7 @@
                         </span>
                     </div>
 
-                    <p class="text-slate-400 text-xl font-medium lg:w-[70%] lg:text-start text-center">بحول أفكارك لـ
+                    <p class="text-muted text-xl font-medium lg:w-[70%] lg:text-start text-center">بحول أفكارك لـ
                         <span class="text-primary">تجارب
                             رقمية مميزة</span>. متخصص في بناء مواقع وتطبيقات ويب حديثة بأحدث
                         التقنيات.
@@ -78,7 +183,7 @@
                         before:absolute before:inset-0 before:-z-10 before:rounded-full before:bg-gradient-to-b before:from-primary before:via-secondary before:to-accent
                         before:blur-lg before:animate-glow">
                         <img src="assets/imgs/hero-section-img-Dsy3Av-w.webp"
-                            class="w-[96%] aspect-square rounded-full object-cover border border-surface border-4"
+                            class="w-[96%] aspect-square rounded-full object-cover border-surface border-4"
                             alt="أحمد حسن">
                     </div>
 
@@ -107,13 +212,13 @@
                 <div class="lg:col-span-10 lg:col-start-2 flex flex-wrap lg:justify-start justify-center gap-3">
                     <!-- your two buttons stay the same -->
                     <button type="button"
-                        class="group inline-flex items-center gap-2 whitespace-nowrap text-white bg-gradient-to-l from-primary via-secondary to-accent hover:bg-none hover:bg-accent hover:translate-y-[-10px] transition-all font-medium rounded-base text-lg px-6 py-4 leading-5">
+                        class="group inline-flex items-center gap-2 whitespace-nowrap text-foreground bg-gradient-to-l from-primary via-secondary to-accent hover:bg-none hover:bg-accent hover:translate-y-[-10px] transition-all font-medium rounded-base text-lg px-6 py-4 leading-5">
                         استكشف أعمالي
                         <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition"></i>
                     </button>
 
                     <button type="button"
-                        class="group inline-flex items-center gap-2 whitespace-nowrap text-white bg-surface border border-border hover:text-primary hover:border-primary hover:translate-y-[-10px] transition-all font-medium rounded-base text-lg px-6 py-4 leading-5">
+                        class="group inline-flex items-center gap-2 whitespace-nowrap text-foreground bg-surface border border-border hover:text-primary hover:border-primary hover:translate-y-[-10px] transition-all font-medium rounded-base text-lg px-6 py-4 leading-5">
                         تواصل معي
                         <i class="fa-solid fa-paper-plane group-hover:-translate-y-1 transition"></i>
                     </button>
@@ -126,7 +231,7 @@
 
                 <div class="col-start-2 col-span-2">
                     <div
-                        class="group bg-surface border border-border text-white hover:border-[#61dafb] transition font-medium rounded-base text-md px-3 py-2 text-center w-full">
+                        class="group bg-surface border border-border text-foreground hover:border-[#61dafb] transition font-medium rounded-base text-md px-3 py-2 text-center w-full">
                         <i
                             class="fa-brands fa-react text-[#61dafb] me-2 group-hover:rotate-180 transition duration-300"></i>
                         React
@@ -134,19 +239,19 @@
                 </div>
                 <div class="col-span-2">
                     <div
-                        class="bg-surface border border-border text-white hover:border-[#3178C6] transition font-medium rounded-base text-md px-3 py-2 text-center w-full">
+                        class="bg-surface border border-border text-foreground hover:border-[#3178C6] transition font-medium rounded-base text-md px-3 py-2 text-center w-full">
                         <i class="fa-brands fa-typescript  text-[#3178C6] me-2"></i> TypeScript
                     </div>
                 </div>
                 <div class="col-span-2">
                     <div
-                        class="bg-surface border border-border text-white hover:border-[#06b6d4] transition font-medium rounded-base text-md px-3 py-2 text-center w-full">
+                        class="bg-surface border border-border text-foreground hover:border-[#06b6d4] transition font-medium rounded-base text-md px-3 py-2 text-center w-full">
                         <i class="fa-brands fa-typescript  text-[#06b6d4] me-2"></i> Tailwind
                     </div>
                 </div>
                 <div class="col-span-2">
                     <div
-                        class="flex items-center justify-center bg-surface border border-border text-white hover:border-white transition font-medium rounded-base text-md px-3 py-2 text-center w-full">
+                        class="flex items-center justify-center bg-surface border border-border text-foreground hover:border-white transition font-medium rounded-base text-md px-3 py-2 text-center w-full">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
                             class="w-5 h-5 me-2" aria-hidden="true">
                             <path
@@ -159,9 +264,9 @@
         </div>
 
         <div class=" absolute bottom-0 left-1/2 -translate-x-1/2 w-1/4 animate-bounce [animation-duration:1s]">
-            <p class="text-slate-400 text-md text-center">اكتشف المزيد</p>
+            <p class="text-muted text-md text-center">اكتشف المزيد</p>
             <div
-                class="cursor-pointer mx-auto scroll-down w-8 h-15 rounded-full border border-surface border-3 hover:border-primary transition flex justify-center">
+                class="cursor-pointer mx-auto scroll-down w-8 h-15 rounded-full border-surface border-3 hover:border-primary transition flex justify-center">
                 <div class="w-2 h-4 bg-primary rounded-full mt-2 animate-fade-in"></div>
             </div>
         </div>
@@ -177,7 +282,7 @@
 
         <div class="text-center relative">
             <p class="text-primary text-2xl">من أنا</p>
-            <h2 class="text-white text-6xl font-extrabold">عن <span
+            <h2 class="text-foreground text-6xl font-extrabold">عن <span
                     class="bg-linear-to-l from-primary via-secondary to-accent bg-clip-text text-transparent inline-block">
                     أحمد حسن
                 </span></h2>
@@ -193,40 +298,42 @@
                     <h3 class="font-extrabold text-3xl my-5">بحب أحول الأفكار <span class="text-primary"> لواقع
                             رقمي</span>
                     </h3>
-                    <p class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-4">مطور واجهات أمامية بخبرة
+                    <p class="text-lg text-muted leading-relaxed mb-4">مطور واجهات أمامية بخبرة
                         +8 سنوات في بناء تطبيقات ويب
                         حديثة وتصميم تجارب مستخدم استثنائية.</p>
-                    <p class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed ">بشتغل بأحدث التقنيات زي React
+                    <p class="text-lg text-muted leading-relaxed ">بشتغل بأحدث التقنيات زي React
                         و Next.js و TypeScript
                         عشان أقدم حلول عالية الجودة وتعدي التوقعات.
                     </p>
 
                     <div class="lg:grid lg:grid-cols-3 flex flex-wrap justify-center gap-3 mt-10">
                         <div class=" col-span-1">
-                            <div class="bg-surface text-white font-medium rounded-full text-md px-3 py-2 text-center ">
+                            <div
+                                class="bg-surface text-foreground font-medium rounded-full text-md px-3 py-2 text-center ">
                                 <i class="fa-solid fa-graduation-cap me-2 text-primary"></i>
                                 حاسبات ومعلومات
                             </div>
                         </div>
                         <div class="col-span-1">
-                            <div class="bg-surface text-white font-medium rounded-full text-md px-3 py-2 text-center">
+                            <div
+                                class="bg-surface text-foreground font-medium rounded-full text-md px-3 py-2 text-center">
                                 <i class="fa-solid fa-briefcase me-2 text-secondary"></i> +50 مشروع
                             </div>
                         </div>
                         <div class="col-span-1">
-                            <div class="bg-surface text-white font-medium rounded-full text-md px-3 py-2 text-center">
+                            <div
+                                class="bg-surface text-foreground font-medium rounded-full text-md px-3 py-2 text-center">
                                 <i class="fa-solid fa-users me-2 text-accent"></i> +35 عميل سعيد
                             </div>
                         </div>
                     </div>
 
-                    <div class="bg-surface border border-border rounded-2xl text-white mt-10 p-5">
+                    <div class="bg-surface border border-border rounded-2xl text-foreground mt-10 p-5">
 
                         <h4 class="font-bold text-xl mb-5 text-foreground">ما أقدمه <i
                                 class="fa-solid fa-rocket text-primary"></i></h4>
 
-                        <ul
-                            class="list-disc ps-2 list-inside text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+                        <ul class="list-disc ps-2 list-inside text-lg text-muted leading-relaxed">
                             <li class="marker:text-primary">تطوير تطبيقات ويب متكاملة بـ React & Next.js</li>
                             <li class="marker:text-secondary">تصميم واجهات مستخدم حديثة وجذابة</li>
                             <li class="marker:text-accent">تحسين الأداء وسرعة التحميل</li>
@@ -238,9 +345,9 @@
 
                 <div>
                     <div
-                        class="code-part bg-black border border-border rounded-3xl hover:shadow-primary/20 hover:border-slate-600 transition-all duration-500 hover:-translate-y-5">
+                        class="code-part border border-border rounded-3xl hover:shadow-primary/20 hover:border-slate-600 transition-all duration-500 hover:-translate-y-5">
                         <div
-                            class="bg-surface flex justify-start items-center px-5 py-3 rounded-3xl rounded-bl-0 rounded-br-0">
+                            class="bg-surface opacity-100 flex justify-start items-center px-5 py-3 rounded-3xl rounded-bl-0 rounded-br-0">
                             <div class="flex justify-between items-center me-3">
                                 <i class="fa-solid fa-circle text-red-500 text-[12px] me-1"></i>
                                 <i class="fa-solid fa-circle text-yellow-500 text-[12px] me-1"></i>
@@ -249,68 +356,75 @@
                             <p class="text-lg text-muted">ahmed.js</p>
                         </div>
 
-                        <div dir="ltr" class="mt-4 p-5 text-lg font-medium">
-                            <p class="text-slate-400 text-md font-light">// من أنا باختصار</p>
+                        <div dir="ltr" class=" p-5 text-lg font-medium bg-black rounded-bl-3xl rounded-br-3xl">
+                            <p class="text-muted text-md font-light">// من أنا باختصار</p>
 
                             <div class="flex">
                                 <p class="text-purple-400 me-1.5">const</p>
                                 <p class="text-blue-400 me-1.5">ahmed</p>
-                                <p class="text-white"> = <code class="mx-1.5">{</code></p>
+                                <p class="text-foreground"> = <code class="mx-1.5">{</code></p>
                             </div>
                             <ul>
-                                <li class="text-green-400 ms-3">name <code class="mx-1.5 text-white">:</code> <span
+                                <li class="text-green-400 ms-3">name <code class="mx-1.5 text-foreground">:</code> <span
                                         class="text-yellow-400">"أحمد حسن"</span> <code
-                                        class="mx-1.5 text-white">,</code></li>
+                                        class="mx-1.5 text-foreground">,</code></li>
 
-                                <li class="text-green-400 ms-3">title <code class="mx-1.5 text-white">:</code> <span
-                                        class="text-yellow-400">"Frontend Developer"</span> <code
-                                        class=" text-white">,</code></li>
-                                <li class="text-green-400 ms-3">experience <code class="mx-1.5 text-white">:</code><span
-                                        class="text-yellow-600"> 8</span> <code class="mx-1.5 text-white">+</code><span
-                                        class="text-yellow-400">" years"</span> <code class=" text-white">,</code>
+                                <li class="text-green-400 ms-3">title <code class="mx-1.5 text-foreground">:</code>
+                                    <span class="text-yellow-400">"Frontend Developer"</span> <code
+                                        class=" text-foreground">,</code>
                                 </li>
-                                <li class="text-green-400 ms-3">location <code class="mx-1.5 text-white">:</code> <span
-                                        class="text-yellow-400 ">"Cairo, Egypt 🇪🇬"</span> <code
-                                        class=" text-white">,</code></li>
+                                <li class="text-green-400 ms-3">experience <code
+                                        class="mx-1.5 text-foreground">:</code><span class="text-yellow-600"> 8</span>
+                                    <code class="mx-1.5 text-foreground">+</code><span class="text-yellow-400">"
+                                        years"</span> <code class=" text-foreground">,</code>
+                                </li>
+                                <li class="text-green-400 ms-3">location <code class="mx-1.5 text-foreground">:</code>
+                                    <span class="text-yellow-400 ">"Cairo, Egypt 🇪🇬"</span> <code
+                                        class=" text-foreground">,</code>
+                                </li>
 
-                                <li class="text-green-400 ms-3">skills <code class="mx-1.5 text-white">: [</code>
+                                <li class="text-green-400 ms-3">skills <code class="mx-1.5 text-foreground">: [</code>
                                     <ul class="ms-3">
-                                        <li class="text-yellow-400"> "React"<code class="mx-1.5 text-white">,</code>
-                                            "Next.js"<code class="mx-1.5 text-white">,</code></li>
+                                        <li class="text-yellow-400"> "React"<code
+                                                class="mx-1.5 text-foreground">,</code>
+                                            "Next.js"<code class="mx-1.5 text-foreground">,</code></li>
                                         <li class="text-yellow-400"> "TypeScript"<code
-                                                class="mx-1.5 text-white">,</code>
-                                            "Tailwind"<code class="mx-1.5 text-white">,</code></li>
+                                                class="mx-1.5 text-foreground">,</code>
+                                            "Tailwind"<code class="mx-1.5 text-foreground">,</code></li>
                                     </ul>
-                                    <code class="text-white">] ,</code>
+                                    <code class="text-foreground">] ,</code>
                                 </li>
-                                <li class="text-green-400 ms-3">passion <code class="mx-1.5 text-white">:</code> <span
-                                        class="text-yellow-400 ">"Creating pixel-perfect UIs"</span> <code
-                                        class=" text-white">,</code></li>
-                                <li class="text-green-400 ms-3">available <code class="mx-1.5 text-white">:</code> <span
-                                        class="text-blue-400 ">true</span> <code class=" text-white">,</code></li>
-                                <li class="text-green-400 ms-3">hireable <code class="mx-1.5 text-white">:</code> <span
-                                        class="text-blue-400 ">true</span> <code class=" text-white">,</code></li>
+                                <li class="text-green-400 ms-3">passion <code class="mx-1.5 text-foreground">:</code>
+                                    <span class="text-yellow-400 ">"Creating pixel-perfect UIs"</span> <code
+                                        class=" text-foreground">,</code>
+                                </li>
+                                <li class="text-green-400 ms-3">available <code class="mx-1.5 text-foreground">:</code>
+                                    <span class="text-blue-400 ">true</span> <code class=" text-foreground">,</code>
+                                </li>
+                                <li class="text-green-400 ms-3">hireable <code class="mx-1.5 text-foreground">:</code>
+                                    <span class="text-blue-400 ">true</span> <code class=" text-foreground">,</code>
+                                </li>
                             </ul>
                             <p class="text-purple-400 me-1.5 my-5">export default <span
-                                    class="text-blue-400">ahmed</span><span class="text-white"> ;</span></p>
+                                    class="text-blue-400">ahmed</span><span class="text-foreground"> ;</span></p>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-3 gap-4 mt-5">
                         <div
-                            class="bg-surface border border-border hover:border-primary transition text-white font-medium rounded-2xl text-md p-5 text-center ">
+                            class="bg-surface border border-border hover:border-primary transition text-foreground font-medium rounded-2xl text-md p-5 text-center ">
                             <p class="text-3xl font-bold text-primary">50+</p>
                             <p class="text-sm text-muted">مشروع</p>
                         </div>
 
                         <div
-                            class="bg-surface border border-border hover:border-secondary transition text-white font-medium rounded-2xl text-md p-5 text-center ">
+                            class="bg-surface border border-border hover:border-secondary transition text-foreground font-medium rounded-2xl text-md p-5 text-center ">
                             <p class="text-3xl font-bold text-secondary">8+</p>
                             <p class="text-sm text-muted">سنوات</p>
                         </div>
 
                         <div
-                            class="bg-surface border border-border hover:border-accent transition text-white font-medium rounded-2xl text-md p-5 text-center ">
+                            class="bg-surface border border-border hover:border-accent transition text-foreground font-medium rounded-2xl text-md p-5 text-center ">
                             <p class="text-3xl font-bold text-accent">35+</p>
                             <p class="text-sm text-muted">عميل</p>
                         </div>
@@ -320,24 +434,24 @@
                     <div class="flex lg:justify-between justify-center gap-4 mt-5">
 
                         <div
-                            class="bg-surface border border-border transition text-white hover:bg-primary transition-all rounded-2xl text-xl p-3 aspect-square flex justify-center items-center lg:ms-auto">
+                            class="bg-surface border border-border text-foreground hover:bg-primary transition-all rounded-2xl text-xl p-3 aspect-square flex justify-center items-center lg:ms-auto">
                             <i class="fa-brands fa-github"></i>
                         </div>
 
 
                         <div
-                            class="bg-surface border border-border transition text-white hover:bg-[#0A66C2] transition-all rounded-2xl text-xl p-3 aspect-square flex justify-center items-center">
+                            class="bg-surface border border-border text-foreground hover:bg-[#0A66C2] transition-all rounded-2xl text-xl p-3 aspect-square flex justify-center items-center">
                             <i class="fa-brands fa-linkedin"></i>
                         </div>
 
 
                         <div
-                            class="bg-surface border border-border transition text-white hover:bg-[black] transition-all rounded-2xl text-xl p-3 aspect-square flex justify-center items-center">
+                            class="bg-surface border border-border text-foreground hover:bg-[black] transition-all rounded-2xl text-xl p-3 aspect-square flex justify-center items-center">
                             <i class="fa-brands fa-x-twitter"></i>
                         </div>
 
                         <div
-                            class="bg-surface border border-border transition text-white hover:bg-[#EA4C89] transition-all rounded-2xl text-xl p-3 aspect-square flex justify-center items-center">
+                            class="bg-surface border border-border text-foreground hover:bg-[#EA4C89] transition-all rounded-2xl text-xl p-3 aspect-square flex justify-center items-center">
                             <i class="fa-brands fa-dribbble"></i>
                         </div>
                     </div>
@@ -357,7 +471,7 @@
 
         <div class="text-center relative">
             <p class="text-secondary text-2xl">ما أتقنه</p>
-            <h2 class="text-white text-6xl font-extrabold">المهارات و <span
+            <h2 class="text-foreground text-6xl font-extrabold">المهارات و <span
                     class="bg-linear-to-l from-accent to-secondary bg-clip-text text-transparent inline-block leading-normal pb-3">
                     التقنيات
                 </span></h2>
@@ -372,7 +486,7 @@
                 <!-- React.js -->
                 <div class="xl:col-span-2 md:col-span-3 col-span-6">
                     <div
-                        class="h-full flex flex-col bg-background border border-border hover:border-primary hover:scale-[1.05] transition-all text-white font-medium rounded-2xl text-md p-8 text-center">
+                        class="h-full flex flex-col bg-card border border-border hover:border-primary hover:scale-[1.05] transition-all text-foreground font-medium rounded-2xl text-md p-8 text-center">
                         <div class="flex justify-between items-center">
                             <p class="font-extrabold text-2xl">React.js</p>
                             <i class="fa-brands fa-react fa-2x text-primary"></i>
@@ -381,7 +495,7 @@
                             <div class="bg-linear-to-l from-secondary to-primary h-full rounded-full"
                                 style="width: 95%"></div>
                         </div>
-                        <p class="text-lg text-slate-400 font-medium leading-relaxed text-start">خبرة متقدمة في بناء
+                        <p class="text-lg text-muted font-medium leading-relaxed text-start">خبرة متقدمة في بناء
                             تطبيقات React معقدة</p>
                     </div>
                 </div>
@@ -389,7 +503,7 @@
                 <!-- Next.js -->
                 <div class="xl:col-span-2 md:col-span-3 col-span-6">
                     <div
-                        class="h-full flex flex-col bg-background border border-border hover:border-secondary hover:scale-[1.05] transition-all text-white font-medium rounded-2xl text-md p-8 text-center">
+                        class="h-full flex flex-col bg-card border border-border hover:border-secondary hover:scale-[1.05] transition-all text-foreground font-medium rounded-2xl text-md p-8 text-center">
                         <div class="flex justify-between items-center">
                             <p class="font-extrabold text-2xl">Next.js</p>
                             <i class="fa-solid fa-n fa-2x text-secondary"></i>
@@ -398,7 +512,7 @@
                             <div class="bg-linear-to-l from-accent to-secondary h-full rounded-full" style="width: 90%">
                             </div>
                         </div>
-                        <p class="text-lg text-slate-400 font-medium leading-relaxed text-start">تطوير تطبيقات SSR وSSG
+                        <p class="text-lg text-muted font-medium leading-relaxed text-start">تطوير تطبيقات SSR وSSG
                             متقدمة</p>
                     </div>
                 </div>
@@ -406,7 +520,7 @@
                 <!-- TypeScript -->
                 <div class="xl:col-span-2 md:col-span-3 col-span-6">
                     <div
-                        class="h-full flex flex-col bg-background border border-border hover:border-accent hover:scale-[1.05] transition-all text-white font-medium rounded-2xl text-md p-8 text-center">
+                        class="h-full flex flex-col bg-card border border-border hover:border-accent hover:scale-[1.05] transition-all text-foreground font-medium rounded-2xl text-md p-8 text-center">
                         <div class="flex justify-between items-center">
                             <p class="font-extrabold text-2xl">TypeScript</p>
                             <i class="fa-solid fa-code fa-2x text-accent"></i>
@@ -415,7 +529,7 @@
                             <div class="bg-linear-to-l from-primary to-accent h-full rounded-full" style="width: 88%">
                             </div>
                         </div>
-                        <p class="text-lg text-slate-400 font-medium leading-relaxed text-start">كتابة كود آمن ومنظم
+                        <p class="text-lg text-muted font-medium leading-relaxed text-start">كتابة كود آمن ومنظم
                             بشكل احترافي</p>
                     </div>
                 </div>
@@ -423,7 +537,7 @@
                 <!-- Tailwind CSS -->
                 <div class="xl:col-span-2 md:col-span-3 col-span-6">
                     <div
-                        class="h-full flex flex-col bg-background border border-border hover:border-primary hover:scale-[1.05] transition-all text-white font-medium rounded-2xl text-md p-8 text-center">
+                        class="h-full flex flex-col bg-card border border-border hover:border-primary hover:scale-[1.05] transition-all text-foreground font-medium rounded-2xl text-md p-8 text-center">
                         <div class="flex justify-between items-center">
                             <p class="font-extrabold text-2xl">Tailwind CSS</p>
                             <i class="fa-solid fa-wind fa-2x text-primary"></i>
@@ -432,7 +546,7 @@
                             <div class="bg-linear-to-l from-secondary to-primary h-full rounded-full"
                                 style="width: 97%"></div>
                         </div>
-                        <p class="text-lg text-slate-400 font-medium leading-relaxed text-start">تصميم واجهات حديثة
+                        <p class="text-lg text-muted font-medium leading-relaxed text-start">تصميم واجهات حديثة
                             بسرعة عالية</p>
                     </div>
                 </div>
@@ -440,7 +554,7 @@
                 <!-- Node.js -->
                 <div class="xl:col-span-2 md:col-span-3 col-span-6">
                     <div
-                        class="h-full flex flex-col bg-background border border-border hover:border-secondary hover:scale-[1.05] transition-all text-white font-medium rounded-2xl text-md p-8 text-center">
+                        class="h-full flex flex-col bg-card border border-border hover:border-secondary hover:scale-[1.05] transition-all text-foreground font-medium rounded-2xl text-md p-8 text-center">
                         <div class="flex justify-between items-center">
                             <p class="font-extrabold text-2xl">Node.js</p>
                             <i class="fa-brands fa-node-js fa-2x text-secondary"></i>
@@ -449,7 +563,7 @@
                             <div class="bg-linear-to-l from-accent to-secondary h-full rounded-full" style="width: 85%">
                             </div>
                         </div>
-                        <p class="text-lg text-slate-400 font-medium leading-relaxed text-start">بناء APIs وخدمات
+                        <p class="text-lg text-muted font-medium leading-relaxed text-start">بناء APIs وخدمات
                             الخلفية</p>
                     </div>
                 </div>
@@ -457,7 +571,7 @@
                 <!-- Figma -->
                 <div class="xl:col-span-2 md:col-span-3 col-span-6">
                     <div
-                        class="h-full flex flex-col bg-background border border-border hover:border-accent hover:scale-[1.05] transition-all text-white font-medium rounded-2xl text-md p-8 text-center">
+                        class="h-full flex flex-col bg-card border border-border hover:border-accent hover:scale-[1.05] transition-all text-foreground font-medium rounded-2xl text-md p-8 text-center">
                         <div class="flex justify-between items-center">
                             <p class="font-extrabold text-2xl">Figma</p>
                             <i class="fa-brands fa-figma fa-2x text-accent"></i>
@@ -466,7 +580,7 @@
                             <div class="bg-linear-to-l from-primary to-accent h-full rounded-full" style="width: 92%">
                             </div>
                         </div>
-                        <p class="text-lg text-slate-400 font-medium leading-relaxed text-start">تصميم واجهات احترافية
+                        <p class="text-lg text-muted font-medium leading-relaxed text-start">تصميم واجهات احترافية
                             ونماذج تفاعلية</p>
                     </div>
                 </div>
@@ -476,28 +590,28 @@
         <div class="container mt-20">
             <div class="grid md:grid-cols-4 grid-cols-2 gap-4">
                 <div
-                    class="bg-background border border-border py-3 px-5 rounded-3xl text-center aspect-3/2 flex justify-center items-center">
+                    class="bg-card border border-border py-3 px-5 rounded-3xl text-center aspect-3/2 flex justify-center items-center">
                     <div>
                         <i class="fa-brands fa-html5 text-orange-500 fa-3x"></i>
                         <p class="text-muted text-base font-bold pt-2">HTML5</p>
                     </div>
                 </div>
                 <div
-                    class="bg-background border border-border py-3 px-5 rounded-3xl text-center aspect-3/2 flex justify-center items-center">
+                    class="bg-card border border-border py-3 px-5 rounded-3xl text-center aspect-3/2 flex justify-center items-center">
                     <div>
                         <i class="fa-brands fa-css3-alt text-blue-500 fa-3x"></i>
                         <p class="text-muted text-base font-bold pt-2">CSS3</p>
                     </div>
                 </div>
                 <div
-                    class="bg-background border border-border py-3 px-5 rounded-3xl text-center aspect-3/2 flex justify-center items-center">
+                    class="bg-card border border-border py-3 px-5 rounded-3xl text-center aspect-3/2 flex justify-center items-center">
                     <div>
                         <i class="fa-brands fa-js text-yellow-500 fa-3x"></i>
                         <p class="text-muted text-base font-bold pt-2">JavaScript</p>
                     </div>
                 </div>
                 <div
-                    class="bg-background border border-border py-3 px-5 rounded-3xl text-center aspect-3/2 flex justify-center items-center">
+                    class="bg-card border border-border py-3 px-5 rounded-3xl text-center aspect-3/2 flex justify-center items-center">
                     <div>
                         <i class="fa-brands fa-square-git text-red-500 fa-3x"></i>
                         <p class="text-muted text-base font-bold pt-2">Git</p>
@@ -518,7 +632,7 @@
 
         <div class="text-center relative">
             <p class="text-primary text-2xl">أعمالي</p>
-            <h2 class="text-white text-6xl font-extrabold">معرض <span
+            <h2 class="text-foreground text-6xl font-extrabold">معرض <span
                     class="bg-linear-to-l from-secondary to-primary bg-clip-text text-transparent inline-block leading-normal pb-3">
                     المشاريع
                 </span></h2>
@@ -531,17 +645,17 @@
 
             <div class="flex items-center justify-center py-4 md:py-8 flex-wrap" id="myProjectsContainer">
                 <button type="button" id="allProjects"
-                    class="text-muted border border-border bg-surface rounded-base me-3 mb-3 px-6 py-3 text-center text-lg font-bold hover:bg-border cursor-pointer aria-pressed:bg-linear-to-l aria-pressed:from-secondary aria-pressed:to-primary aria-pressed:text-white aria-pressed:shadow-lg aria-pressed:shadow-primary/50">الكل
+                    class="text-muted border border-border bg-card rounded-base me-3 mb-3 px-6 py-3 text-center text-lg font-bold hover:bg-border cursor-pointer aria-pressed:bg-linear-to-l aria-pressed:from-secondary aria-pressed:to-primary aria-pressed:text-foreground aria-pressed:shadow-lg aria-pressed:shadow-primary/50">الكل
                 </button>
                 <button type="button" id="webProjects"
-                    class="text-muted border border-border bg-surface rounded-base me-3 mb-3 px-6 py-3 text-center text-lg font-bold hover:bg-border cursor-pointer aria-pressed:bg-linear-to-l aria-pressed:from-secondary aria-pressed:to-primary aria-pressed:text-white aria-pressed:shadow-lg aria-pressed:shadow-primary/50">مواقع
+                    class="text-muted border border-border bg-card rounded-base me-3 mb-3 px-6 py-3 text-center text-lg font-bold hover:bg-border cursor-pointer aria-pressed:bg-linear-to-l aria-pressed:from-secondary aria-pressed:to-primary aria-pressed:text-foreground aria-pressed:shadow-lg aria-pressed:shadow-primary/50">مواقع
                     الويب</button>
                 <button type="button" id="appProjects"
-                    class="text-muted border border-border bg-surface rounded-base me-3 mb-3 px-6 py-3 text-center text-lg font-bold hover:bg-border cursor-pointer aria-pressed:bg-linear-to-l aria-pressed:from-secondary aria-pressed:to-primary aria-pressed:text-white aria-pressed:shadow-lg aria-pressed:shadow-primary/50">التطبيقات</button>
+                    class="text-muted border border-border bg-card rounded-base me-3 mb-3 px-6 py-3 text-center text-lg font-bold hover:bg-border cursor-pointer aria-pressed:bg-linear-to-l aria-pressed:from-secondary aria-pressed:to-primary aria-pressed:text-foreground aria-pressed:shadow-lg aria-pressed:shadow-primary/50">التطبيقات</button>
                 <button type="button" id="designProjects"
-                    class="text-muted border border-border bg-surface rounded-base me-3 mb-3 px-6 py-3 text-center text-lg font-bold hover:bg-border cursor-pointer aria-pressed:bg-linear-to-l aria-pressed:from-secondary aria-pressed:to-primary aria-pressed:text-white aria-pressed:shadow-lg aria-pressed:shadow-primary/50">التصميم</button>
+                    class="text-muted border border-border bg-card rounded-base me-3 mb-3 px-6 py-3 text-center text-lg font-bold hover:bg-border cursor-pointer aria-pressed:bg-linear-to-l aria-pressed:from-secondary aria-pressed:to-primary aria-pressed:text-foreground aria-pressed:shadow-lg aria-pressed:shadow-primary/50">التصميم</button>
                 <button type="button" id="ecommerseProjects"
-                    class="text-muted border border-border bg-surface rounded-base me-3 mb-3 px-6 py-3 text-center text-lg font-bold hover:bg-border cursor-pointer aria-pressed:bg-linear-to-l aria-pressed:from-secondary aria-pressed:to-primary aria-pressed:text-white aria-pressed:shadow-lg aria-pressed:shadow-primary/50">التجارة
+                    class="text-muted border border-border bg-card rounded-base me-3 mb-3 px-6 py-3 text-center text-lg font-bold hover:bg-border cursor-pointer aria-pressed:bg-linear-to-l aria-pressed:from-secondary aria-pressed:to-primary aria-pressed:text-toogle aria-pressed:shadow-lg aria-pressed:shadow-primary/50">التجارة
                     الإلكترونية</button>
             </div>
 
@@ -552,7 +666,7 @@
 
         <div class="flex justify-center mt-10">
             <button type="button"
-                class=" inline-flex items-center gap-2 whitespace-nowrap text-white bg-gradient-to-l from-secondary to-primary hover:translate-y-[-10px] transition-all font-bold rounded-base text-lg px-20 py-6 leading-5">
+                class=" inline-flex items-center gap-2 whitespace-nowrap text-toogle bg-gradient-to-l from-secondary to-primary hover:translate-y-[-10px] transition-all font-bold rounded-base text-lg px-20 py-6 leading-5">
                 <i class="fa-solid fa-rocket"></i>
                 لنبدأ مشروعك القادم
             </button>
@@ -569,7 +683,7 @@
 
         <div class="text-center relative mb-20">
             <p class="text-secondary text-2xl">مسيرتي المهنية</p>
-            <h2 class="text-white text-6xl font-extrabold">الخبرة <span
+            <h2 class="text-toogle text-6xl font-extrabold">الخبرة <span
                     class="bg-linear-to-l from-accent to-secondary bg-clip-text text-transparent inline-block leading-normal pb-3">
                     العملية
                 </span></h2>
@@ -590,7 +704,7 @@
 
                 <div class="group md:w-1/2 w-full md:pl-8 h-auto">
                     <div
-                        class="dark:bg-slate-800/50 border border-border max-md:border-t-10 max-md:border-t-primary py-9 px-12 rounded-3xl text-center relative group-hover:border-primary transition duration-300">
+                        class="bg-surface border border-border max-md:border-t-10 max-md:border-t-primary py-9 px-12 rounded-3xl text-center relative group-hover:border-primary transition duration-300">
                         <div class="flex justify-between items-center">
                             <p class="px-4 py-2 bg-primary/20 text-primary rounded-full text-sm font-medium">2022 - الآن
                             </p>
@@ -599,17 +713,17 @@
                             </div>
                         </div>
 
-                        <h4 class="my-3 text-2xl font-semibold text-white text-start">مطور واجهات أمامية أول</h4>
+                        <h4 class="my-3 text-2xl font-semibold text-toogle text-start">مطور واجهات أمامية أول</h4>
                         <h5 class="mb-3 text-xl font-medium text-primary text-start">شركة التقنية المتقدمة</h5>
                         <h6 class="text-lg font-light text-muted text-start">قيادة فريق من 5 مطورين في بناء تطبيقات
                             ويب معقدة باستخدام React و Next.js. تحسين أداء التطبيقات بنسبة 40% وتطوير نظام تصميم شامل.
                         </h6>
 
                         <div class="flex mt-3">
-                            <p class="bg-border text-white rounded-md text-xs py-1 px-2 me-2">React</p>
-                            <p class="bg-border text-white rounded-md text-xs py-1 px-2 me-2">Next.js</p>
-                            <p class="bg-border text-white rounded-md text-xs py-1 px-2 me-2">TypeScript</p>
-                            <p class="bg-border text-white rounded-md text-xs py-1 px-2 me-2">Team Lead</p>
+                            <p class="bg-border text-toogle rounded-md text-xs py-1 px-2 me-2">React</p>
+                            <p class="bg-border text-toogle rounded-md text-xs py-1 px-2 me-2">Next.js</p>
+                            <p class="bg-border text-toogle rounded-md text-xs py-1 px-2 me-2">TypeScript</p>
+                            <p class="bg-border text-toogle rounded-md text-xs py-1 px-2 me-2">Team Lead</p>
                         </div>
 
                         <div
@@ -619,7 +733,7 @@
 
                 </div>
                 <div
-                    class="absolute top-1/2 left-1/2 -translate-1/2 w-6 h-6 rounded-[50%] bg-primary border-4 border-black md:block hidden">
+                    class="absolute top-1/2 left-1/2 -translate-1/2 w-6 h-6 rounded-[50%] bg-primary border-4 border-background md:block hidden">
                 </div>
                 <div class="w-1/2 pl-16 md:block hidden"></div>
             </div>
@@ -628,11 +742,11 @@
 
                 <div class="w-1/2 pl-16 md:block hidden"></div>
                 <div
-                    class="absolute top-1/2 left-1/2 -translate-1/2 w-6 h-6 rounded-[50%] bg-secondary border-4 border-black md:block hidden">
+                    class="absolute top-1/2 left-1/2 -translate-1/2 w-6 h-6 rounded-[50%] bg-secondary border-4 border-background md:block hidden">
                 </div>
                 <div class="group md:w-1/2 md:pr-8 h-auto">
                     <div
-                        class="dark:bg-slate-800/50 border border-border max-md:border-t-10 max-md:border-t-secondary py-9 px-12 rounded-3xl text-center relative group-hover:border-secondary transition duration-300">
+                        class="bg-surface border border-border max-md:border-t-10 max-md:border-t-secondary py-9 px-12 rounded-3xl text-center relative group-hover:border-secondary transition duration-300">
                         <div class="flex justify-between items-center">
                             <div class="flex gap-2">
                                 <i class="fa-solid fa-laptop-code text-secondary fa-2x"></i>
@@ -643,17 +757,17 @@
 
                         </div>
 
-                        <h4 class="my-3 text-2xl font-semibold text-white text-start">مطور Full Stack</h4>
+                        <h4 class="my-3 text-2xl font-semibold text-toogle text-start">مطور Full Stack</h4>
                         <h5 class="mb-3 text-xl font-medium text-secondary text-start">استوديو الإبداع الرقمي</h5>
                         <h6 class="text-lg font-light text-muted text-start">تطوير أكثر من 25 موقع ويب وتطبيق للعملاء.
                             العمل على مشاريع متنوعة من التجارة الإلكترونية إلى المنصات التعليمية باستخدام MERN Stack.
                         </h6>
 
                         <div class="flex mt-3">
-                            <p class="bg-border text-white rounded-md text-xs py-1 px-2 me-2 ms-auto">React</p>
-                            <p class="bg-border text-white rounded-md text-xs py-1 px-2 me-2">Node.js</p>
-                            <p class="bg-border text-white rounded-md text-xs py-1 px-2 me-2">Express</p>
-                            <p class="bg-border text-white rounded-md text-xs py-1 px-2 me-2">MongoDB</p>
+                            <p class="bg-border text-toogle rounded-md text-xs py-1 px-2 me-2 ms-auto">React</p>
+                            <p class="bg-border text-toogle rounded-md text-xs py-1 px-2 me-2">Node.js</p>
+                            <p class="bg-border text-toogle rounded-md text-xs py-1 px-2 me-2">Express</p>
+                            <p class="bg-border text-toogle rounded-md text-xs py-1 px-2 me-2">MongoDB</p>
                         </div>
 
                         <div
@@ -669,7 +783,7 @@
 
                 <div class="group md:w-1/2 w-full md:pl-8 h-auto">
                     <div
-                        class="dark:bg-slate-800/50 border border-border max-md:border-t-10 max-md:border-t-accent py-9 px-12 rounded-3xl text-center relative group-hover:border-accent transition duration-300">
+                        class="bg-surface border border-border max-md:border-t-10 max-md:border-t-accent py-9 px-12 rounded-3xl text-center relative group-hover:border-accent transition duration-300">
                         <div class="flex justify-between items-center">
                             <p class="px-4 py-2 bg-accent/20 text-accent rounded-full text-sm font-medium">2019 - 2020
                             </p>
@@ -678,17 +792,17 @@
                             </div>
                         </div>
 
-                        <h4 class="my-3 text-2xl font-semibold text-white text-start">مطور واجهات أمامية</h4>
+                        <h4 class="my-3 text-2xl font-semibold text-toogle text-start">مطور واجهات أمامية</h4>
                         <h5 class="mb-3 text-xl font-medium text-accent text-start">وكالة التسويق الرقمي</h5>
                         <h6 class="text-lg font-light text-muted text-start">تطوير واجهات مستخدم تفاعلية ومتجاوبة لحملات
                             تسويقية متعددة. التعاون مع فريق التصميم لتحويل النماذج إلى تطبيقات عملية.
                         </h6>
 
                         <div class="flex mt-3">
-                            <p class="bg-border text-white rounded-md text-xs py-1 px-2 me-2">HTML/CSS</p>
-                            <p class="bg-border text-white rounded-md text-xs py-1 px-2 me-2">JavaScript</p>
-                            <p class="bg-border text-white rounded-md text-xs py-1 px-2 me-2">jQuery</p>
-                            <p class="bg-border text-white rounded-md text-xs py-1 px-2 me-2">Bootstrap</p>
+                            <p class="bg-border text-toogle rounded-md text-xs py-1 px-2 me-2">HTML/CSS</p>
+                            <p class="bg-border text-toogle rounded-md text-xs py-1 px-2 me-2">JavaScript</p>
+                            <p class="bg-border text-toogle rounded-md text-xs py-1 px-2 me-2">jQuery</p>
+                            <p class="bg-border text-toogle rounded-md text-xs py-1 px-2 me-2">Bootstrap</p>
                         </div>
 
                         <div
@@ -698,7 +812,7 @@
 
                 </div>
                 <div
-                    class="absolute top-1/2 left-1/2 -translate-1/2 w-6 h-6 rounded-[50%] bg-accent border-4 border-black md:block hidden">
+                    class="absolute top-1/2 left-1/2 -translate-1/2 w-6 h-6 rounded-[50%] bg-accent border-4 border-background md:block hidden">
                 </div>
                 <div class="w-1/2 pl-16 md:block hidden"></div>
             </div>
@@ -707,11 +821,11 @@
 
                 <div class="w-1/2 pl-16 md:block hidden"></div>
                 <div
-                    class="absolute top-1/2 left-1/2 -translate-1/2 w-6 h-6 rounded-[50%] bg-primary border-4 border-black md:block hidden">
+                    class="absolute top-1/2 left-1/2 -translate-1/2 w-6 h-6 rounded-[50%] bg-primary border-4 border-background md:block hidden">
                 </div>
                 <div class="group md:w-1/2 md:pr-8 h-auto">
                     <div
-                        class="dark:bg-slate-800/50 border border-border max-md:border-t-10 max-md:border-t-primary py-9 px-12 rounded-3xl text-center relative group-hover:border-primary transition duration-300">
+                        class="bg-surface border border-border max-md:border-t-10 max-md:border-t-primary py-9 px-12 rounded-3xl text-center relative group-hover:border-primary transition duration-300">
                         <div class="flex justify-between items-center">
                             <div class="flex gap-2">
                                 <i class="fa-solid fa-graduation-cap text-primary fa-2x"></i>
@@ -721,17 +835,17 @@
 
                         </div>
 
-                        <h4 class="my-3 text-2xl font-semibold text-white text-start">متدرب تطوير ويب</h4>
+                        <h4 class="my-3 text-2xl font-semibold text-toogle text-start">متدرب تطوير ويب</h4>
                         <h5 class="mb-3 text-xl font-medium text-primary text-start">شركة البرمجيات الذكية</h5>
                         <h6 class="text-lg font-light text-muted text-start">برنامج تدريبي مكثف لمدة عام في تطوير الويب.
                             تعلم أساسيات البرمجة وأفضل الممارسات والعمل على مشاريع حقيقية تحت إشراف مطورين محترفين.
                         </h6>
 
                         <div class="flex mt-3">
-                            <p class="bg-border text-white rounded-md text-xs py-1 px-2 me-2 ms-auto">Responsive Design
+                            <p class="bg-border text-toogle rounded-md text-xs py-1 px-2 me-2 ms-auto">Responsive Design
                             </p>
-                            <p class="bg-border text-white rounded-md text-xs py-1 px-2 me-2">APIs</p>
-                            <p class="bg-border text-white rounded-md text-xs py-1 px-2 me-2">Git</p>
+                            <p class="bg-border text-toogle rounded-md text-xs py-1 px-2 me-2">APIs</p>
+                            <p class="bg-border text-toogle rounded-md text-xs py-1 px-2 me-2">Git</p>
                         </div>
 
                         <div
@@ -747,37 +861,37 @@
         <div class="container mt-20">
             <div class="grid md:grid-cols-3 grid-cols-1 gap-4">
                 <div
-                    class="dark:bg-slate-800/50 border border-border py-8 px-8 rounded-3xl text-center flex items-center justify-center">
+                    class="bg-surface border border-border py-8 px-8 rounded-3xl text-center flex items-center justify-center">
                     <div>
                         <div
-                            class="inline-flex size-14 items-center justify-center rounded-lg p-5 bg-linear-to-bl from-primary to-secondary text-white">
+                            class="inline-flex size-14 items-center justify-center rounded-lg p-5 bg-linear-to-bl from-primary to-secondary text-toogle">
                             <i class="fa-solid fa-award fa-2x object-cover"></i>
                         </div>
-                        <h4 class="my-3 text-2xl font-semibold text-white">شهادات معتمدة</h4>
+                        <h4 class="my-3 text-2xl font-semibold text-toogle">شهادات معتمدة</h4>
                         <h5 class="mb-0.5 text-lg font-medium text-muted">AWS Certified Developer</h5>
                         <h5 class="text-lg font-medium text-muted">Google UX Design Professional</h5>
                     </div>
                 </div>
                 <div
-                    class="dark:bg-slate-800/50 border border-border py-8 px-8 rounded-3xl text-center flex items-center justify-center">
+                    class="bg-surface border border-border py-8 px-8 rounded-3xl text-center flex items-center justify-center">
                     <div>
                         <div
-                            class="inline-flex size-14 items-center justify-center rounded-lg p-5 bg-linear-to-bl from-secondary to-accent text-white">
+                            class="inline-flex size-14 items-center justify-center rounded-lg p-5 bg-linear-to-bl from-secondary to-accent text-toogle">
                             <i class="fa-solid fa-users fa-2x object-cover"></i>
                         </div>
-                        <h4 class="my-3 text-2xl font-semibold text-white">فرق العمل</h4>
+                        <h4 class="my-3 text-2xl font-semibold text-toogle">فرق العمل</h4>
                         <h5 class="mb-0.5 text-lg font-medium text-muted">خبرة في العمل مع فرق متعددة</h5>
                         <h5 class="text-lg font-medium text-muted">التخصصات والثقافات</h5>
                     </div>
                 </div>
                 <div
-                    class="dark:bg-slate-800/50 border border-border py-8 px-8 rounded-3xl text-center flex items-center justify-center">
+                    class="bg-surface border border-border py-8 px-8 rounded-3xl text-center flex items-center justify-center">
                     <div>
                         <div
-                            class="inline-flex size-14 items-center justify-center rounded-lg p-5 bg-linear-to-bl from-accent to-primary text-white">
+                            class="inline-flex size-14 items-center justify-center rounded-lg p-5 bg-linear-to-bl from-accent to-primary text-toogle">
                             <i class="fa-solid fa-lightbulb fa-2x object-cover"></i>
                         </div>
-                        <h4 class="my-3 text-2xl font-semibold text-white">الابتكار</h4>
+                        <h4 class="my-3 text-2xl font-semibold text-toogle">الابتكار</h4>
                         <h5 class="mb-0.5 text-lg font-medium text-muted">دائماً أبحث عن طرق جديدة</h5>
                         <h5 class="text-lg font-medium text-muted">لحل المشاكل التقنية</h5>
                     </div>
@@ -797,7 +911,7 @@
 
         <div class="text-center relative mb-20">
             <p class="text-accent text-2xl">آراء العملاء</p>
-            <h2 class="text-white text-6xl font-extrabold">ماذا يقول <span
+            <h2 class="text-toogle text-6xl font-extrabold">ماذا يقول <span
                     class="bg-linear-to-l from-primary via-secondary to-accent bg-clip-text text-transparent inline-block leading-normal pb-3">
                     العملاء
                 </span></h2>
@@ -814,7 +928,7 @@
                 <div class="flex items-center gap-3">
 
                     <button type="button" aria-label="السابق"
-                        class="hs-carousel-prev shrink-0 inline-flex justify-center items-center size-10 rounded-full border border-border bg-surface text-white hover:border-primary cursor-pointer">
+                        class="hs-carousel-prev shrink-0 inline-flex justify-center items-center size-10 rounded-full border border-border bg-surface text-toogle hover:border-primary cursor-pointer">
                         <svg class="size-5 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="m15 18-6-6 6-6" />
@@ -832,7 +946,7 @@
                                         <img class="size-16 shrink-0 rounded-full border-4 border-accent"
                                             src="assets/imgs/avatar-1-BQH9KX0X.webp" alt="أحمد السعيد">
                                         <div>
-                                            <h4 class="mb-1 text-2xl font-semibold text-white text-start">أحمد السعيد
+                                            <h4 class="mb-1 text-2xl font-semibold text-toogle text-start">أحمد السعيد
                                             </h4>
                                             <h5 class="text-base font-medium text-muted text-start">مدير شركة التقنية
                                                 الحديثة</h5>
@@ -858,7 +972,8 @@
                                         <img class="size-16 shrink-0 rounded-full border-4 border-primary"
                                             src="assets/imgs/avatar-2-CyFiVXIH.webp" alt="سيف أسامة">
                                         <div>
-                                            <h4 class="mb-1 text-2xl font-semibold text-white text-start">سيف أسامة</h4>
+                                            <h4 class="mb-1 text-2xl font-semibold text-toogle text-start">سيف أسامة
+                                            </h4>
                                             <h5 class="text-base font-medium text-muted text-start">ميديا باير</h5>
                                         </div>
                                     </div>
@@ -881,7 +996,8 @@
                                         <img class="size-16 shrink-0 rounded-full border-4 border-secondary"
                                             src="assets/imgs/avatar-3-CmoFRkys.webp" alt="خالد صلاح">
                                         <div>
-                                            <h4 class="mb-1 text-2xl font-semibold text-white text-start">خالد صلاح</h4>
+                                            <h4 class="mb-1 text-2xl font-semibold text-toogle text-start">خالد صلاح
+                                            </h4>
                                             <h5 class="text-base font-medium text-muted text-start">مدير تطوير الأعمال
                                             </h5>
                                         </div>
@@ -1056,26 +1172,367 @@
             </div>
         </div>
     </section>
-
     <!-- </achivments> -->
+    <!-- ------------------------------------------------- -->
+    <!-- connections -->
+    <section id="connection" class="relative py-20 lg:px-4 overflow-hidden">
 
-    <script src="./node_modules/preline/dist/preline.js"></script>
+        <div class="glow-up-circle"></div>
+        <div class="glow-bottom-circle"></div>
+        <div class="skey-line"></div>
+        <div class="bottom-ending"></div>
+
+        <div class="text-center relative">
+            <p class="text-primary text-2xl">تواصل معي</p>
+            <h2 class="text-white text-6xl font-extrabold">يلا نبدأ <span
+                    class="bg-linear-to-l from-secondary to-primary bg-clip-text text-transparent inline-block leading-normal pb-3">
+                    مشروعك
+                </span></h2>
+            <div
+                class="absolute w-30 h-2 -bottom-2 left-1/2 -translate-x-1/2 rounded-full  bg-linear-to-l from-secondary to-primary">
+            </div>
+        </div>
+        <p class="text-xl text-muted mt-10 max-w-2xl text-center mx-auto">عندك فكرة مشروع؟ تعالى
+            نتكلم
+            ونحولها لواقع</p>
+
+        <div class="container mt-20">
+            <div class="grid lg:grid-cols-2 grid-cols-1 gap-10">
+                <div>
+                    <div
+                        class="group bg-surface border border-border py-8 px-8 rounded-3xl hover:border-primary hover:-translate-y-3 transition-all mb-10">
+                        <div class="flex items-center gap-7">
+                            <div
+                                class="inline-flex size-14 items-center justify-center rounded-lg p-5 bg-linear-to-br from-primary to-secondary text-white group-hover:scale-[1.1] transition">
+                                <i class="fa-solid fa-envelope fa-2x object-cover"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-muted mb-1">البريد
+                                    الإلكتروني
+                                </h4>
+                                <h5 class="text-xl font-bold text-foreground direction-ltr" dir="ltr">
+                                    ahmed@example.com
+                                </h5>
+                                <p class="text-sm text-muted mt-1"> جاهز للرد خلال 24 ساعة </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="group bg-surface border border-border py-8 px-8 rounded-3xl hover:border-secondary hover:-translate-y-3 transition-all mb-10">
+                        <div class="flex items-center gap-7">
+                            <div
+                                class="inline-flex size-14 items-center justify-center rounded-lg p-5 bg-linear-to-br from-secondary to-accent text-white group-hover:scale-[1.1] transition">
+                                <i class="fa-solid fa-phone fa-2x object-cover"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-muted mb-1">رقم الهاتف
+                                </h4>
+                                <h5 class="text-xl font-bold text-foreground direction-ltr" dir="ltr">
+                                    +20 10 9669 20556
+                                </h5>
+                                <p class="text-sm text-muted mt-1">متاح من 9 صباحاً - 5 مساءً</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="group bg-surface border border-border py-8 px-8 rounded-3xl hover:border-accent hover:-translate-y-3 transition-all mb-10">
+                        <div class="flex items-center gap-7">
+                            <div
+                                class="inline-flex size-14 items-center justify-center rounded-lg p-5 bg-linear-to-br from-accent to-primary text-white group-hover:scale-[1.1] transition">
+                                <i class="fa-solid fa-location-dot fa-2x object-cover"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-muted mb-1">الموقع
+                                </h4>
+                                <h5 class="text-xl font-bold text-foreground">
+                                    القاهرة, مصر
+                                </h5>
+                                <p class="text-sm text-muted mt-1">متاح للعمل عن بعد</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-linear-to-l from-accent to-primary text-center flex justify-center items-center p-1 rounded-4xl">
+                        <div class="bg-background size-full object-cover p-10 rounded-4xl">
+                            <h3 class="my-3 text-2xl font-bold text-white">تابعني</h3>
+
+                            <div class="flex justify-center gap-4 mt-5">
+
+                                <div
+                                    class="bg-surface text-white hover:bg-primary hover:scale-[1.1] transition-all rounded-2xl text-xl p-3 aspect-square flex justify-center items-center">
+                                    <i class="fa-brands fa-github"></i>
+                                </div>
+
+
+                                <div
+                                    class="bg-surface text-white hover:bg-primary hover:scale-[1.1] transition-all rounded-2xl text-xl p-3 aspect-square flex justify-center items-center">
+                                    <i class="fa-brands fa-linkedin"></i>
+                                </div>
+
+
+                                <div
+                                    class="bg-surface text-white hover:bg-primary hover:scale-[1.1] transition-all rounded-2xl text-xl p-3 aspect-square flex justify-center items-center">
+                                    <i class="fa-brands fa-x-twitter"></i>
+                                </div>
+
+                                <div
+                                    class="bg-surface text-white hover:bg-primary hover:scale-[1.1] transition-all rounded-2xl text-xl p-3 aspect-square flex justify-center items-center">
+                                    <i class="fa-brands fa-dribbble"></i>
+                                </div>
+
+                                <div
+                                    class="bg-surface text-white hover:bg-primary hover:scale-[1.1] transition-all rounded-2xl text-xl p-3 aspect-square flex justify-center items-center">
+                                    <i class="fa-brands fa-behance"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="bg-surface border border-border py-8 px-8 rounded-3xl">
+
+                        <form>
+                            <div class="grid gap-6 grid-cols-1">
+                                <div id="alertPlaceholder"></div>
+                                <div class="mb-2">
+                                    <label for="first_name"
+                                        class="block mb-3 text-xl font-semibold text-foreground">الاسم الكامل</label>
+                                    <input type="text" id="first_name"
+                                        class="w-full bg-surface border border-border rounded-xl px-6 py-4 text-foreground placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:border-primary transition-colors"
+                                        placeholder="أدخل اسمك الكامل" required />
+                                </div>
+                                <div class="mb-2">
+                                    <label for="email" class="block mb-3 text-xl font-semibold text-foreground">البريد
+                                        الألكتروني</label>
+                                    <input type="email" id="email"
+                                        class="w-full bg-surface border border-border rounded-xl px-6 py-4 text-foreground placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:border-primary transition-colors"
+                                        placeholder="example@company.com" required />
+                                </div>
+                                <div class="mb-2">
+                                    <label for="phone" class="block mb-3 text-xl font-semibold text-foreground">رقم
+                                        الهاتف</label>
+                                    <input type="tel" id="phone"
+                                        class="w-full bg-surface border border-border rounded-xl px-6 py-4 text-foreground placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:border-primary transition-colors"
+                                        placeholder="+20 1XXXXXXXXX" pattern="^(\+20|0020|0)?1[0125][0-9]{8}$"
+                                        required />
+                                </div>
+                                <div class="mb-2">
+                                    <label for="projectType"
+                                        class="block mb-3 text-xl font-semibold text-foreground">نوع
+                                        المشروع</label>
+                                    <select id="projectType"
+                                        class="w-full bg-surface border border-border rounded-xl px-6 py-4 text-foreground placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:border-primary transition-colors">
+                                        <option selected disabled class="bg-surface text-muted">
+                                            اختر نوع المشروع
+                                        </option>
+                                        <option value="website" class="bg-surface text-muted text-foreground">موقع
+                                            ويب</option>
+                                        <option value="web app" class="bg-surface text-muted text-foreground">تطبيق
+                                            ويب</option>
+                                        <option value="application" class="bg-surface text-muted text-foreground">
+                                            تطبيق جوال</option>
+                                        <option value="design" class="bg-surface text-muted text-foreground">تصميم
+                                            UI/UXٍ</option>
+                                        <option value="consultation" class="bg-surface text-muted text-foreground">
+                                            أستشارة قانونية</option>
+                                    </select>
+                                </div>
+                                <div class="mb-2">
+                                    <label for="salary"
+                                        class="block mb-3 text-xl font-semibold text-foreground">الميزانية
+                                        المتوقعة</label>
+                                    <select id="salary"
+                                        class="w-full bg-surface border border-border rounded-xl px-6 py-4 text-foreground placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:border-primary transition-colors">
+                                        <option selected disabled class="bg-surface text-muted">
+                                            اختر الميزانية
+                                        </option>
+                                        <option value="low" class="bg-surface text-muted text-foreground">اقل من
+                                            20,000 جنية</option>
+                                        <option value="20 to 50" class="bg-surface text-muted text-foreground">
+                                            20,000 - 50,000 جنية</option>
+                                        <option value="50 t0 100" class="bg-surface text-muted text-foreground">
+                                            50,000 - 100,000 جنية</option>
+                                        <option value="high" class="bg-surface text-muted text-foreground">أكثر من
+                                            100,000</option>
+                                    </select>
+                                </div>
+                                <div class="mb-2">
+                                    <label for="message" class="block mb-3 text-xl font-semibold text-foreground">تفاصيل
+                                        المشروع</label>
+                                    <input type="text" id="message" height="7px"
+                                        class="w-full bg-surface border border-border rounded-xl px-6 py-4 text-foreground placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:border-primary transition-colors"
+                                        placeholder="احكيلي تفاصيل مشروعك...." required>
+                                </div>
+
+                                <button type="button" id="contactBtn"
+                                    class="cursor-pointer w-full inline-flex items-center justify-center gap-2 whitespace-nowrap text-white bg-gradient-to-l from-secondary to-primary hover:scale-[1.05] hover:shadow-lg hover:shadow-primary/50 transition-all font-bold rounded-base text-lg px-20 py-6 leading-5">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                    ابعت الرسالة
+                                </button>
+                            </div>
+
+
+                        </form>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- alert for connection data submit -->
+    <div
+        class="ContactSuccess fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden flex items-center gap-3 rounded-lg border border-accent/20 bg-accent/50 px-4 py-3 text-accent shadow-lg transition-all duration-300">
+        <span class="font-medium">Your message arraived!</span>wait till we comunicate with you.
+    </div>
+    <!-- </connections> -->
+    <!-- ------------------------------------------------- -->
+    <!-- footer -->
+    <footer class="bg-footer-bg py-16 px-4 md:px-8 border-t border-slate-200 dark:border-slate-800">
+        <div class="container">
+            <div class="grid md:grid-cols-2 grid-cols-1 lg:gap-15 gap-7">
+
+                <div>
+                    <div class="flex gap-5 items-center">
+                        <div
+                            class="inline-flex size-14 items-center justify-center rounded-lg p-5 bg-linear-to-br from-primary to-secondary text-white group-hover:scale-[1.1] transition">
+                            <i class="fa-solid fa-code fa-2x object-cover"></i>
+                        </div>
+                        <h2 class="text-3xl font-bold">
+                            <span
+                                class="bg-linear-to-l from-secondary to-primary bg-clip-text text-transparent inline-block leading-heading-none">
+                                أحمد حسن
+                            </span>
+                        </h2>
+                    </div>
+                    <p class="text-muted text-lg leading-relaxed mb-8 mt-6">أؤمن بأن البرمجة فن.
+                        هدفي
+                        مش بس كتابة كود، بل خلق تجربة مستخدم سلسة بتسيب أثر. بدمج التصميم
+                        الجمالي مع الأداء القوي عشان أقدم منتج نهائي متكامل.</p>
+
+                    <button
+                        class="inline-flex md:justify-normal justify-between items-center gap-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-5 py-4 rounded-xl transition-all duration-300 hover:border-primary hover:shadow-lg hover:-translate-y-1 group w-full md:w-auto text-right">
+                        <div
+                            class="w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                            <i class="fa-solid fa-file-arrow-down text-2xl"></i>
+                        </div>
+                        <div>
+                            <small class="text-muted text-start">تعرف على خبراتي</small>
+                            <p class="text-white text-base font-semibold">حمل السيرة الذاتية (CV)</p>
+                        </div>
+
+                        <div
+                            class="w-12 h-12 text-white rounded-lg flex items-center justify-center group-hover:text-primary transition-colors duration-300">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </div>
+                    </button>
+
+                    <div class="mb-8 mt-6 flex items-center gap-4">
+                        <span class="relative flex size-3">
+                            <span
+                                class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex size-3 rounded-full bg-emerald-500"></span>
+                        </span>
+                        <small class="text-sm text-muted"> عمل حالياً على: <span
+                                class="font-bold text-foreground border-b-2 border-emerald-500/30"> مشروع
+                                SaaS لإدارة الفريق</span></small>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 grid-cols-1 lg:gap-10 gap-5">
+                    <div>
+                        <h4
+                            class="text-xl font-medium mb-3 [text-shadow:0_0_2px_rgba(255,255,255,0.8),0_0_25px_rgba(255,255,255,0.6)]">
+                            روابط سريعة</h4>
+                        <ul>
+                            <li class="mb-3 text-muted hover:text-primary transition-colors text-lg">
+                                <a href="#">الرئيسية</a>
+                            </li>
+                            <li class="mb-3 text-muted hover:text-primary transition-colors text-lg">
+                                <a href="#">عني</a>
+                            </li>
+                            <li class="mb-3 text-muted hover:text-primary transition-colors text-lg">
+                                <a href="#">الأعمال</a>
+                            </li>
+                            <li class="mb-3 text-muted hover:text-primary transition-colors text-lg">
+                                <a href="#">الخبرة</a>
+                            </li>
+                            <li class="mb-3 text-muted hover:text-primary transition-colors text-lg">
+                                <a href="#">التوصيات</a>
+                            </li>
+                            <li class="mb-3 text-muted hover:text-primary transition-colors text-lg">
+                                <a href="#">تواصل</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4
+                            class="text-xl font-medium mb-3 [text-shadow:0_0_2px_rgba(255,255,255,0.8),0_0_25px_rgba(255,255,255,0.6)]">
+                            الخدمات</h4>
+                        <ul>
+                            <li class="mb-3 text-muted hover:text-primary transition-colors text-lg">
+                                <a href="#">تطوير الويب</a>
+                            </li>
+                            <li class="mb-3 text-muted hover:text-primary transition-colors text-lg">
+                                <a href="#">تطوير التطبيقات</a>
+                            </li>
+                            <li class="mb-3 text-muted hover:text-primary transition-colors text-lg">
+                                <a href="#">تصميم UI/UX</a>
+                            </li>
+                            <li class="mb-3 text-muted hover:text-primary transition-colors text-lg">
+                                <a href="#">الاستشارات التقنية</a>
+                            </li>
+                            <li class="mb-3 text-muted hover:text-primary transition-colors text-lg">
+                                <a href="#">تحسين الأداء</a>
+                            </li>
+                            <li class="mb-3 text-muted hover:text-primary transition-colors text-lg">
+                                <a href="#">الصيانة والدعم</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="bg-border w-[90%] h-px mx-auto my-5"></div>
+        <div class="container">
+            <p class="text-muted text-lg mb-4 md:mb-0 md:text-start text-center">© 2025 أحمد
+                حسن. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+    <!-- </footer> -->
+    <!-- ------------------------------------------------- -->
+    <!-- butnUp -->
+    <div id="btn-up" style="display: none;"
+        class="group cursor-pointer fixed bottom-20 left-15 inline-flex size-16 items-center justify-center rounded-[50%] p-5 bg-linear-to-br from-primary to-secondary text-toogle hover:scale-[1.1] hover:bg-linear-to-tl transition-[scale] transition-colors duration-300">
+        <i
+            class="fa-solid fa-rocket fa-2x object-cover -rotate-45 group-hover:-translate-y-2 transition-all duration-300"></i>
+    </div>
+    <!-- </butnUp> -->
+    <!-- ------------------------------------------------- -->
+    <!-- settings sidebar -->
+    <div class="loader fixed top-0 left-0 right-0 bottom-0 flex justify-center items-center bg-background z-100000">
+        <span class="loader"></span>
+    </div>
+    <!-- </settings sidebar> -->
+    <!-- ------------------------------------------------- -->
+    <!-- loading page -->
+
+    <!-- </loading page> -->
+
+
+    <script src="js/preline.js"></script>
     <script src="js/flowbite.min.js"></script>
-    <script src="js/index.js" defer></script>
+    <script src="js/jquery-3.8.0.min.js"></script>
+    <script type="module" src="js/index.js" defer></script>
 </body>
 
 </html>
 
 
-
-
 <!-- 
-1- navbar
-2- connection
-3- footer
-4- butnUp
-5- settings sidebar
-6- loading page
-7- page animations 
-8- dark mode and light mode sittings
+2- settings sidebar
+
 -->
