@@ -37,12 +37,15 @@
 
   --color-foreground: #0f172a;
   --color-muted: #45556c;
+  --color-font-gray: #90a1b9;
+  --testimonial-bg: #fff;
 
   --color-border: #e2e8f0;
   --color-border-hover: #cbd5e1;
 
   --color-footer-bg: #020618;
   --color-navbar-bg: #fffff2;
+  --color-sidbar-bg: #fff;
 
   --animate-text-color: text-color 2s ease-in-out infinite alternate;
   --animate-glow: glow 2s ease-in-out infinite;
@@ -94,15 +97,17 @@
   --color-surface: #1d293d66;
   --color-surface-hover: #334155;
   --color-card: #1d293d4d;
+  --testimonial-bg: #1d293d80;
 
   --color-foreground: #f8fafc;
   --color-muted: #cad5e2;
 
   --color-border: #334155;
   --color-border-hover: #475569;
-
+  --color-font-gray: #90a1b9;
   --color-footer-bg: #020618;
   --color-navbar-bg: #020618;
+  --color-sidbar-bg: #0f172b;
 }
 
 @utility container {

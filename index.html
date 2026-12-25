@@ -211,13 +211,13 @@
             <div class="lg:grid lg:grid-cols-12 mt-10 w-full">
                 <div class="lg:col-span-10 lg:col-start-2 flex flex-wrap lg:justify-start justify-center gap-3">
                     <!-- your two buttons stay the same -->
-                    <button type="button"
+                    <button type="button" id="exploreProjects"
                         class="group inline-flex items-center gap-2 whitespace-nowrap text-foreground bg-gradient-to-l from-primary via-secondary to-accent hover:bg-none hover:bg-accent hover:translate-y-[-10px] transition-all font-medium rounded-base text-lg px-6 py-4 leading-5">
                         استكشف أعمالي
                         <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition"></i>
                     </button>
 
-                    <button type="button"
+                    <button type="button" id="startConnections"
                         class="group inline-flex items-center gap-2 whitespace-nowrap text-foreground bg-surface border border-border hover:text-primary hover:border-primary hover:translate-y-[-10px] transition-all font-medium rounded-base text-lg px-6 py-4 leading-5">
                         تواصل معي
                         <i class="fa-solid fa-paper-plane group-hover:-translate-y-1 transition"></i>
@@ -263,10 +263,11 @@
             </div>
         </div>
 
-        <div class=" absolute bottom-0 left-1/2 -translate-x-1/2 w-1/4 animate-bounce [animation-duration:1s]">
+        <div class=" absolute bottom-0 left-1/2 -translate-x-1/2 w-1/4 animate-bounce [animation-duration:1s] cursor-pointer"
+            id="learn-more">
             <p class="text-muted text-md text-center">اكتشف المزيد</p>
             <div
-                class="cursor-pointer mx-auto scroll-down w-8 h-15 rounded-full border-surface border-3 hover:border-primary transition flex justify-center">
+                class="mx-auto scroll-down w-8 h-15 rounded-full border-surface border-3 hover:border-primary transition flex justify-center">
                 <div class="w-2 h-4 bg-primary rounded-full mt-2 animate-fade-in"></div>
             </div>
         </div>
@@ -665,8 +666,8 @@
         </div>
 
         <div class="flex justify-center mt-10">
-            <button type="button"
-                class=" inline-flex items-center gap-2 whitespace-nowrap text-toogle bg-gradient-to-l from-secondary to-primary hover:translate-y-[-10px] transition-all font-bold rounded-base text-lg px-20 py-6 leading-5">
+            <button type="button" id="startConnection"
+                class="cursor-pointer inline-flex items-center gap-2 whitespace-nowrap text-toogle bg-gradient-to-l from-secondary to-primary hover:translate-y-[-10px] transition-all font-bold rounded-base text-lg px-20 py-6 leading-5">
                 <i class="fa-solid fa-rocket"></i>
                 لنبدأ مشروعك القادم
             </button>
@@ -928,7 +929,7 @@
                 <div class="flex items-center gap-3">
 
                     <button type="button" aria-label="السابق"
-                        class="hs-carousel-prev shrink-0 inline-flex justify-center items-center size-10 rounded-full border border-border bg-surface text-toogle hover:border-primary cursor-pointer">
+                        class="hs-carousel-prev shrink-0 inline-flex justify-center items-center size-10 rounded-full border border-border bg-surface text-text-toogle hover:border-primary cursor-pointer">
                         <svg class="size-5 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="m15 18-6-6 6-6" />
@@ -941,12 +942,13 @@
 
                             <div class="hs-carousel-slide px-2">
                                 <div
-                                    class="h-full bg-slate-800/50 border border-border hover:border-accent transition p-10 rounded-3xl">
+                                    class="h-full bg-testimonial-bg border border-border hover:border-accent transition p-10 rounded-3xl">
                                     <div class="flex items-center gap-4">
                                         <img class="size-16 shrink-0 rounded-full border-4 border-accent"
                                             src="assets/imgs/avatar-1-BQH9KX0X.webp" alt="أحمد السعيد">
                                         <div>
-                                            <h4 class="mb-1 text-2xl font-semibold text-toogle text-start">أحمد السعيد
+                                            <h4 class="mb-1 text-2xl font-semibold text-text-toogle text-start">أحمد
+                                                السعيد
                                             </h4>
                                             <h5 class="text-base font-medium text-muted text-start">مدير شركة التقنية
                                                 الحديثة</h5>
@@ -967,12 +969,13 @@
 
                             <div class="hs-carousel-slide px-2">
                                 <div
-                                    class="h-full bg-slate-800/50 border border-border hover:border-primary transition p-10 rounded-3xl">
+                                    class="h-full bg-testimonial-bg border border-border hover:border-primary transition p-10 rounded-3xl">
                                     <div class="flex items-center gap-4">
                                         <img class="size-16 shrink-0 rounded-full border-4 border-primary"
                                             src="assets/imgs/avatar-2-CyFiVXIH.webp" alt="سيف أسامة">
                                         <div>
-                                            <h4 class="mb-1 text-2xl font-semibold text-toogle text-start">سيف أسامة
+                                            <h4 class="mb-1 text-2xl font-semibold text-text-toogle text-start">سيف
+                                                أسامة
                                             </h4>
                                             <h5 class="text-base font-medium text-muted text-start">ميديا باير</h5>
                                         </div>
@@ -991,12 +994,13 @@
 
                             <div class="hs-carousel-slide px-2">
                                 <div
-                                    class="h-full bg-slate-800/50 border border-border hover:border-secondary transition p-10 rounded-3xl">
+                                    class="h-full bg-testimonial-bg border border-border hover:border-secondary transition p-10 rounded-3xl">
                                     <div class="flex items-center gap-4">
                                         <img class="size-16 shrink-0 rounded-full border-4 border-secondary"
                                             src="assets/imgs/avatar-3-CmoFRkys.webp" alt="خالد صلاح">
                                         <div>
-                                            <h4 class="mb-1 text-2xl font-semibold text-toogle text-start">خالد صلاح
+                                            <h4 class="mb-1 text-2xl font-semibold text-text-toogle text-start">خالد
+                                                صلاح
                                             </h4>
                                             <h5 class="text-base font-medium text-muted text-start">مدير تطوير الأعمال
                                             </h5>
@@ -1016,7 +1020,7 @@
 
                             <div class="hs-carousel-slide px-2">
                                 <div
-                                    class="h-full bg-slate-800/50 border border-border hover:border-accent transition p-10 rounded-3xl">
+                                    class="h-full bg-testimonial-bg border border-border hover:border-accent transition p-10 rounded-3xl">
                                     <div class="flex items-center gap-4">
                                         <img class="size-16 shrink-0 rounded-full border-4 border-accent"
                                             src="assets/imgs/avatar-4-CI2X8fvY.webp" alt="أحمد الرفاعي">
@@ -1040,7 +1044,7 @@
 
                             <div class="hs-carousel-slide px-2">
                                 <div
-                                    class="h-full bg-slate-800/50 border border-border hover:border-primary transition p-10 rounded-3xl">
+                                    class="h-full bg-testimonial-bg border border-border hover:border-primary transition p-10 rounded-3xl">
                                     <div class="flex items-center gap-4">
                                         <img class="size-16 shrink-0 rounded-full border-4 border-primary"
                                             src="assets/imgs/avatar-5-BF_5vAuR.webp" alt="عمر عادل">
@@ -1063,7 +1067,7 @@
 
                             <div class="hs-carousel-slide px-2">
                                 <div
-                                    class="h-full bg-slate-800/50 border border-border hover:border-secondary transition p-10 rounded-3xl">
+                                    class="h-full bg-testimonial-bg border border-border hover:border-secondary transition p-10 rounded-3xl">
                                     <div class="flex items-center gap-4">
                                         <img class="size-16 shrink-0 rounded-full border-4 border-secondary"
                                             src="assets/imgs/avatar-6-IIG--UcM.webp" alt="كريم ياسر">
@@ -1089,7 +1093,7 @@
                     </div>
 
                     <button type="button" aria-label="التالي"
-                        class="hs-carousel-next shrink-0 inline-flex justify-center items-center size-10 rounded-full border border-border bg-surface text-white hover:border-primary cursor-pointer">
+                        class="hs-carousel-next shrink-0 inline-flex justify-center items-center size-10 rounded-full border border-border bg-surface text-text-toogle hover:border-primary cursor-pointer">
                         <svg class="size-5 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="m9 18 6-6-6-6" />
@@ -1109,12 +1113,12 @@
                 <h3 class="my-3 text-4xl font-bold text-white">جاهز تبدأ مشروعك؟</h3>
                 <p class=" text-lg font-lg text-muted">يلا نشتغل سوا عشان نحول أفكارك لواقع مبهر</p>
                 <div class="flex justify-center mt-5">
-                    <button type="button"
+                    <button type="button" id="startConnect"
                         class="inline-flex items-center gap-2 whitespace-nowrap text-white bg-gradient-to-l from-accent via-secondary to-primary hover:shadow-lg hover:shadow-primary/50 font-bold rounded-base text-lg px-6 py-4 leading-5 me-5">
                         تواصل معي الآن
                     </button>
 
-                    <button type="button"
+                    <button type="button" id="exploreProject"
                         class="inline-flex items-center gap-2 whitespace-nowrap text-white bg-background border border-white hover:text-background hover:border-white hover:bg-white transform-all font-bold rounded-base text-lg px-6 py-4 leading-5">
                         شاهد المزيد من الأعمال
                     </button>
@@ -1506,22 +1510,138 @@
     <!-- ------------------------------------------------- -->
     <!-- butnUp -->
     <div id="btn-up" style="display: none;"
-        class="group cursor-pointer fixed bottom-20 left-15 inline-flex size-16 items-center justify-center rounded-[50%] p-5 bg-linear-to-br from-primary to-secondary text-toogle hover:scale-[1.1] hover:bg-linear-to-tl transition-[scale] transition-colors duration-300">
+        class="group cursor-pointer fixed bottom-20 left-15 inline-flex size-16 items-center justify-center rounded-[50%] p-5 bg-linear-to-br from-primary to-secondary text-white hover:scale-[1.1] hover:bg-linear-to-tl transition-[scale] transition-colors duration-300">
         <i
             class="fa-solid fa-rocket fa-2x object-cover -rotate-45 group-hover:-translate-y-2 transition-all duration-300"></i>
     </div>
     <!-- </butnUp> -->
     <!-- ------------------------------------------------- -->
     <!-- settings sidebar -->
-    <div class="loader fixed top-0 left-0 right-0 bottom-0 flex justify-center items-center bg-background z-100000">
-        <span class="loader"></span>
+    <div class="flex items-center fixed top-0 right-[-300px] bottom-0 z-105 transition duration-300" id="side-bar">
+        <div class="bg-sidbar-bg border border-border h-screen w-75 py-3">
+            <div class="flex items-center justify-between mb-2 px-5">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-primary text-xl"></i>
+                    <h3 class="text-xl text-text-toogle font-bold">تخصيص المظهر</h3>
+                </div>
+                <button id="close-side-bar"
+                    class="group rounded-[50%] bg-surface flex items-center justify-center p-5 size-6 hover:bg-border-hover transition cursor-pointer">
+                    <i class="fa-solid fa-xmark text-font-gray text-base group-hover:text-primary transition"></i>
+                </button>
+            </div>
+            <hr class="bg-border">
+            <p class="text-font-gray text-base font-medium my-4 px-5"><i class="fa-solid fa-font"></i> نوع الخط</p>
+            <div class="grid grid-cols-1 gap-4 px-5 mb-3">
+                <button data-font="alexandria"
+                    class="font-btn group border text-start border-border p-5 rounded-lg hover:border-primary hover:bg-card transition cursor-pointer">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p
+                                class="text-xl font-medium font-alexandria text-text-toogle group-hover:text-primary transition">
+                                Alexandria</p>
+                            <p class="text-sm font-medium text-font-gray ">Alexandria</p>
+                        </div>
+                        <div class="rounded-[50%] bg-primary flex items-center justify-center p-3 size-3 hidden">
+                            <i class="fa-solid fa-check text-sidbar-bg "></i>
+                        </div>
+                    </div>
+                </button>
+                <button data-font="tajawal"
+                    class="font-btn group border text-start border-primary bg-border p-5 rounded-lg hover:border-primary transition cursor-pointer">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p
+                                class="text-xl font-medium font-tajawal text-text-toogle group-hover:text-primary transition">
+                                Tajawal</p>
+                            <p class="text-sm font-medium text-font-gray ">الخط الافتراضي</p>
+                        </div>
+                        <div class="rounded-[50%] bg-primary flex items-center justify-center p-3 size-3">
+                            <i class="fa-solid fa-check text-sidbar-bg "></i>
+                        </div>
+                    </div>
+                </button>
+                <button data-font="cairo"
+                    class="font-btn group border text-start border-border p-5 rounded-lg hover:border-primary hover:bg-card transition cursor-pointer">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p
+                                class="text-xl font-medium font-cairo text-text-toogle group-hover:text-primary transition">
+                                Cairo</p>
+                            <p class="text-sm font-medium text-font-gray ">Cairo</p>
+                        </div>
+                        <div class="rounded-[50%] bg-primary flex items-center justify-center p-3 size-3 hidden">
+                            <i class="fa-solid fa-check text-sidbar-bg "></i>
+                        </div>
+                    </div>
+                </button>
+            </div>
+            <hr class="bg-border">
+            <p class="text-font-gray text-base font-medium my-4 px-5"><i class="fa-solid fa-palette"></i> لون الثيم</p>
+            <div class="flex justify-start items-center flex-wrap px-5 mb-3 w-full">
+                <button
+                    class="group color-btn border-3 border-primary rounded-[50%] m-1 overflow-hidden hover:border-primary hover:border-3 cursor-pointer transition"
+                    title="blue-purble" data-primary="#6366f1" data-secondary="#8b5cf6" data-accent="#a855f7">
+                    <div
+                        class="size-12 rounded-full border-4 bg-linear-to-br from-[#6366f1] via-[#8b5cf6] to-[#a855f7] transition-transform duration-300 group-hover:scale-110">
+                    </div>
+                </button>
+                <button
+                    class="group color-btn rounded-full m-1 border-3 border-transparent hover:border-primary cursor-pointer transition-colors"
+                    title="pink-orange" data-primary="#ec4899" data-secondary="#f97316" data-accent="#fb923c">
+                    <div
+                        class="size-12 rounded-full border-4 bg-linear-to-br from-[#ec4899] via-[#f97316] to-[#fb923c] border-4 transition-transform duration-300 group-hover:scale-110">
+                    </div>
+                </button>
+                <button
+                    class="group color-btn rounded-full m-1 border-3 border-transparent hover:border-primary cursor-pointer transition-colors"
+                    title="green-emerald" data-primary="#10b981" data-secondary="#059669" data-accent="#34d399">
+                    <div
+                        class="size-12 rounded-full border-4 bg-linear-to-br from-[#10b981] via-[#059669] to-[#34d399] border-4 transition-transform duration-300 group-hover:scale-110">
+                    </div>
+                </button>
+                <button
+                    class="group color-btn rounded-full m-1 border-3 border-transparent hover:border-primary cursor-pointer transition-colors"
+                    title="blue-babyBlue" data-primary="#3b82f6" data-secondary="#06b6d4" data-accent="#22d3ee">
+                    <div
+                        class="size-12 rounded-full border-4 bg-linear-to-br from-[#3b82f6] via-[#06b6d4] to-[#22d3ee] border-4 transition-transform duration-300 group-hover:scale-110">
+                    </div>
+                </button>
+                <button
+                    class="group color-btn rounded-full m-1 border-3 border-transparent hover:border-primary cursor-pointer transition-colors"
+                    title="orange-pink" data-primary="#ef4444" data-secondary="#f43f5e" data-accent="#fb7185">
+                    <div
+                        class="size-12 rounded-full border-4 bg-linear-to-br from-[#ef4444] via-[#f43f5e] to-[#fb7185] border-4 transition-transform duration-300 group-hover:scale-110">
+                    </div>
+                </button>
+                <button
+                    class="group color-btn rounded-full m-1 border-3 border-transparent hover:border-primary cursor-pointer transition-colors"
+                    title="orange-yellow" data-primary="#f59e0b" data-secondary="#ea580c" data-accent="#fbbf24">
+                    <div
+                        class="size-12 rounded-full border-4 bg-linear-to-br from-[#f59e0b] via-[#ea580c] to-[#fbbf24] border-4 transition-transform duration-300 group-hover:scale-110">
+                    </div>
+                </button>
+            </div>
+            <hr class="bg-border">
+            <div class="flex justify-center items-center mt-3">
+                <button type="button" id="reset"
+                    class="cursor-pointer w-[90%] inline-flex items-center justify-center gap-2 whitespace-nowrap text-muted bg-border hover:bg-red-500 hover:text-text-toogle transition-all font-bold rounded-base text-base mx-auto px-8 py-4  leading-5">
+                    <i class="fa-solid fa-arrow-rotate-right"></i>
+                    إعادة ضبط
+                </button>
+            </div>
+        </div>
+        <div id="settingBtn"
+            class="group bg-sidbar-bg border border-border w-13 h-10 rounded-tl-md rounded-bl-md flex justify-center items-center cursor-pointer">
+            <i class="fa-solid fa-gear text-text-toogle text-lg group-hover:rotate-180 transition"></i>
+        </div>
     </div>
     <!-- </settings sidebar> -->
     <!-- ------------------------------------------------- -->
     <!-- loading page -->
-
+    <div class="loader fixed top-0 left-0 right-0 bottom-0 flex justify-center items-center bg-background z-100000">
+        <span class="loader"></span>
+    </div>
     <!-- </loading page> -->
-
 
     <script src="js/preline.js"></script>
     <script src="js/flowbite.min.js"></script>
@@ -1530,9 +1650,3 @@
 </body>
 
 </html>
-
-
-<!-- 
-2- settings sidebar
-
--->
